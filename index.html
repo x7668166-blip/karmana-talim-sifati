@@ -116,13 +116,8 @@
       </div>
     </section>
 
-    <!-- ASOSIY BO'LIMLAR KARTALARI:
-         1) Maktablar reytingi va statistika -> KO'K RANG
-         2) Abituriyent Kartasi -> SARIQ (AMBER) RANG
-         3) Xorijiy Til Tanlovi va Laboratoriya -> BINAFSHA (PURPLE) RANG
-    -->
+    <!-- ASOSIY BO'LIMLAR KARTALARI -->
     <section id="mainSectionCardsGrid" aria-label="Asosiy bo'limlar" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <!-- KO'K RANG: MAKTABLAR REYTINGI VA STATISTIKA -->
       <button
         type="button"
         onclick="openAnimatedModule('ranking', this)"
@@ -141,7 +136,6 @@
         <span class="text-xs font-extrabold text-blue-700 group-hover:translate-x-0.5 transition">Reytingni ochish →</span>
       </button>
 
-      <!-- SARIQ RANG: ABITURIYENT KARTASI -->
       <button
         type="button"
         onclick="openAnimatedModule('abituriyent', this)"
@@ -160,7 +154,6 @@
         <span class="text-xs font-extrabold text-amber-800 group-hover:translate-x-0.5 transition">Sinovni boshlash →</span>
       </button>
 
-      <!-- BINAFSHA RANG: XORIJIY TIL TANLOVI VA LABORATORIYA -->
       <button
         type="button"
         onclick="openAnimatedModule('xorijiy', this)"
@@ -279,13 +272,13 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="space-y-1.5">
             <label for="wfNameInput" class="block text-xs font-extrabold text-slate-700">F.I.Sh (ixtiyoriy)</label>
-            <input id="wfNameInput" type="text" placeholder="Masalan: Azizbek Karimov" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
+            <input id="wfNameInput" type="text" oninput="onWfProfileFieldChange()" placeholder="Masalan: Azizbek Karimov" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
           </div>
 
           <div id="wfStudentFields" class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
               <label for="wfGradeSelect" class="block text-xs font-extrabold text-slate-700">Sinf</label>
-              <select id="wfGradeSelect" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold">
+              <select id="wfGradeSelect" onchange="onWfProfileFieldChange()" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold">
                 <option value="7-sinf">7-sinf</option>
                 <option value="8-sinf">8-sinf</option>
                 <option value="9-sinf">9-sinf</option>
@@ -295,14 +288,14 @@
             </div>
             <div class="space-y-1.5">
               <label for="wfAgeInput" class="block text-xs font-extrabold text-slate-700">Yoshi</label>
-              <input id="wfAgeInput" type="number" min="12" max="22" value="17" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
+              <input id="wfAgeInput" type="number" min="12" max="22" value="17" oninput="onWfProfileFieldChange()" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
             </div>
           </div>
 
           <div id="wfTeacherFields" class="hidden md:col-span-2 grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
               <label for="wfCategorySelect" class="block text-xs font-extrabold text-slate-700">Malaka toifasi / Lavozim</label>
-              <select id="wfCategorySelect" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold">
+              <select id="wfCategorySelect" onchange="onWfProfileFieldChange()" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold">
                 <option value="Mutaxassis">Mutaxassis</option>
                 <option value="Ikkinchi toifa">Ikkinchi toifa</option>
                 <option value="Birinchi toifa">Birinchi toifa</option>
@@ -313,7 +306,7 @@
             </div>
             <div class="space-y-1.5">
               <label for="wfExpInput" class="block text-xs font-extrabold text-slate-700">Pedagogik / rahbarlik staj (yil)</label>
-              <input id="wfExpInput" type="number" min="0" max="50" value="9" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
+              <input id="wfExpInput" type="number" min="0" max="50" value="9" oninput="onWfProfileFieldChange()" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
             </div>
           </div>
         </div>
@@ -732,9 +725,6 @@
   </div>
 
   <script>
-    /*************************************************************************
-     * 1. KONSTANTALAR, MAKTAB TOIFALARI (26 YANGI + 7 AN'ANAVIY) VA HOLAT
-     *************************************************************************/
     const ADMIN_PIN = "kA6fuKNEzP";
     const STORAGE_KEYS = {
       STATE: "karmana_platform_state_v9",
@@ -742,9 +732,6 @@
       SEEN_SIGS: "karmana_bba_hard_used_v4"
     };
 
-    // Aniq belgilangan maktab toifalari:
-    // Yangi baholash (26 ta): 1,2,3,4,5,6,7,8,9,10,12,13,14,15,17,20,21,22,23,24,26,27,29,30,32,33
-    // An'anaviy baholash (7 ta): 11,16,18,19,25,28,31
     const NEW_ASSESSMENT_SCHOOLS = new Set([
       1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 17, 20, 21, 22, 23, 24, 26, 27, 29, 30, 32, 33
     ]);
@@ -808,6 +795,7 @@
       abitQuestions: [],
       abitAnswers: {},
       abitSubmitted: false,
+      abitCombo: { main1: "Matematika", main2: "Fizika" },
       teams: {
         1: [
           { name: "Karimov Sardor", grade: "11-sinf" },
@@ -846,6 +834,13 @@
 
     function getTeacherMaxScore(subject) {
       return getTeacherPointsPerQuestion(subject) * 40;
+    }
+
+    function computeSafePercent(score, maxScore) {
+      const s = Number(score);
+      const m = Number(maxScore);
+      if (!Number.isFinite(s) || !Number.isFinite(m) || m <= 0) return 0;
+      return Math.max(0, Math.min(100, Math.round((s / m) * 100)));
     }
 
     function normalizeUserSlug(nameStr) {
@@ -948,9 +943,16 @@
       } catch (err) {}
     }
 
-    /*************************************************************************
-     * 2. NOYOBLIK VA TAKRORLANMASLIK YORDAMCHI FUNKSIYALARI
-     *************************************************************************/
+    function onWfProfileFieldChange() {
+      state.userName = document.getElementById("wfNameInput").value.trim();
+      state.grade = document.getElementById("wfGradeSelect").value;
+      state.age = Number(document.getElementById("wfAgeInput").value) || 17;
+      state.category = document.getElementById("wfCategorySelect").value;
+      state.experience = Number(document.getElementById("wfExpInput").value) || 9;
+      updateZuhraHeader();
+      savePlatformState();
+    }
+
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
@@ -1012,9 +1014,6 @@
       } catch (err) {}
     }
 
-    /*************************************************************************
-     * 3. SAVOL SHARTIGA 100% BOG'LANGAN INLINE SVG CHIZMALAR
-     *************************************************************************/
     function buildCoupledVisualQuestion(subject, difficulty, pts, isStaffMode, stageBlock) {
       if (subject === "Fizika") {
         const pLow = randInt(100, 180);
@@ -1154,9 +1153,6 @@
       };
     }
 
-    /*************************************************************************
-     * 4. HAR BIR FAN UCHUN KO'P SHABLONLI, TAKRORLANMAS SAVOLLAR GENERATORI
-     *************************************************************************/
     const SUBJECT_SHABLONLAR = {
       "Matematika": [
         () => {
@@ -1726,9 +1722,6 @@
       return list;
     }
 
-    /*************************************************************************
-     * 5. RENDERLASH, ANIMATSIYALI BO'LIMLAR, PASTKI NAVIGATSIYA VA TAHLIL
-     *************************************************************************/
     const ALL_MODULE_FX_CLASSES = ["fx-rating-enter", "fx-abitur-enter", "fx-lang-enter"];
 
     function triggerSectionEffect(el, fxClass) {
@@ -2242,7 +2235,7 @@
       renderQuestionCards("diagQuestionsContainer", state.diagQuestions, state.diagAnswers, true, "diag");
       document.getElementById("diagSubmitPanel").classList.add("hidden");
 
-      const pct = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
+      const pct = computeSafePercent(correct, totalQ);
       const weakAreas = [];
       if (stage1Total > 0 && stage1Correct / stage1Total < 0.7) {
         weakAreas.push("1-bosqich (fan/nazariya)");
@@ -2354,15 +2347,12 @@
       showToast(`Test yakunlandi: ${score} / ${maxScore} ball`);
     }
 
-    /*************************************************************************
-     * 6. 33 MAKTAB REYTINGI VA BARCHA FOYDALANUVCHILAR STATISTIKASI
-     *************************************************************************/
     function build33SchoolsList() {
       const records = getStoredResults();
       const list = [];
       for (let id = 1; id <= 33; id++) {
         const isNew = isNewAssessmentSchool(id);
-        const schoolRecs = records.filter(r => Number(r.schoolId) === id);
+        const schoolRecs = records.filter(r => Number(r.schoolId) === id && Number(r.maxScore) === 50);
         const baseline = isNew ? 35.4 + ((id * 7) % 9) * 0.75 : 31.6 + ((id * 5) % 6) * 0.65;
         const avg =
           schoolRecs.length > 0
@@ -2450,9 +2440,6 @@
         .join("");
     }
 
-    /*************************************************************************
-     * 7. ABITURIYENT KARTASI (189.0 BALL · 90 SAVOL)
-     *************************************************************************/
     function confirmAbituriyentSubjects() {
       const m1 = document.getElementById("abitMainSubject1").value;
       const m2 = document.getElementById("abitMainSubject2").value;
@@ -2474,6 +2461,7 @@
         ...buildBlock(m2, 30, 2.1, "2-Asosiy")
       ].map((q, idx) => ({ ...q, number: idx + 1 }));
 
+      state.abitCombo = { main1: m1, main2: m2 };
       state.abitQuestions = full90;
       state.abitAnswers = {};
       state.abitSubmitted = false;
@@ -2490,11 +2478,36 @@
 
     function submitAbituriyentExam() {
       let total = 0;
+      let correctCnt = 0;
       state.abitQuestions.forEach((q, idx) => {
-        if (state.abitAnswers[idx] === q.correctIndex) total += q.points;
+        if (state.abitAnswers[idx] === q.correctIndex) {
+          total += q.points;
+          correctCnt++;
+        }
       });
       total = +total.toFixed(1);
       state.abitSubmitted = true;
+
+      const pct = computeSafePercent(total, 189);
+      const comboLabel = `${state.abitCombo.main1} + ${state.abitCombo.main2} (Abituriyent 90)`;
+
+      appendResultRecord({
+        schoolId: state.schoolId,
+        system: getSchoolSystemLabel(state.schoolId),
+        role: "Abituriyent",
+        category: state.grade,
+        name: state.userName || "Foydalanuvchi",
+        subject: comboLabel,
+        score: total,
+        maxScore: 189,
+        correct: correctCnt,
+        totalQ: 90,
+        pct,
+        stage1: `${correctCnt}/90`,
+        stage2: "—",
+        gaps: pct < 60 ? "Majburiy va asosiy fanlarda qo'shimcha mashqlar zarur" : "Jiddiy bo'shliq aniqlanmadi",
+        date: new Date().toLocaleDateString("uz-UZ")
+      });
 
       renderQuestionCards("abitQuestionsContainer", state.abitQuestions, state.abitAnswers, true, "abit");
       const banner = document.getElementById("abitScoreBanner");
@@ -2503,19 +2516,16 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-xs font-bold text-amber-800">Abituriyent yakuniy balli</div>
-            <div class="text-xl font-black text-slate-900">${total} / 189.0 ball</div>
+            <div class="text-xl font-black text-slate-900">${total} / 189.0 ball (${correctCnt}/90 to'g'ri)</div>
           </div>
           <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold">
-            ${Math.round((total / 189) * 100)}% natija
+            ${pct}% natija
           </span>
         </div>
       `;
       showToast(`Abituriyent natijasi: ${total} / 189.0 ball`);
     }
 
-    /*************************************************************************
-     * 8. XORIJIY TIL TANLOVI (100.0 BALL) VA INTERAKTIV LABORATORIYA
-     *************************************************************************/
     function renderContestTeams() {
       const grid = document.getElementById("contestTeamsGrid");
       [1, 2].forEach(teamNo => {
@@ -2914,9 +2924,6 @@
       msg.textContent = feedback;
     }
 
-    /*************************************************************************
-     * 9. ADMIN PANEL (PIN: kA6fuKNEzP) VA KENGAYTIRILGAN EXCEL (.XLS) TAHLIL
-     *************************************************************************/
     function getStoredResults() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEYS.RESULTS) || "[]");
@@ -2986,7 +2993,6 @@
     function buildComprehensiveExcelWorkbookHtml(rows) {
       const safeRows = Array.isArray(rows) ? rows : [];
 
-      // 1. Har bir ro'yxatdan o'tgan foydalanuvchi bajargan testlari tahlili
       const perUserMap = new Map();
       safeRows.forEach(r => {
         const key = `${r.schoolId || 1}__${r.role || "O'quvchi"}__${(r.name || "Foydalanuvchi").trim()}`;
@@ -3006,9 +3012,10 @@
         const u = perUserMap.get(key);
         u.testsCount += 1;
         if (r.subject) u.subjects.add(r.subject);
-        const pctVal = typeof r.pct === "number"
-          ? r.pct
-          : (r.maxScore ? Math.round((Number(r.score || 0) / Number(r.maxScore)) * 100) : 0);
+        const pctVal =
+          typeof r.pct === "number" && Number.isFinite(r.pct)
+            ? r.pct
+            : computeSafePercent(r.score, r.maxScore);
         u.pctSum += pctVal;
         if (pctVal > u.maxPct) u.maxPct = pctVal;
         if (r.gaps && !r.gaps.includes("Jiddiy bo'shliq aniqlanmadi")) {
@@ -3038,14 +3045,14 @@
         })
         .join("");
 
-      // 2. Alohida maktab rahbarlari testlari tahlili
       const leaderRows = safeRows.filter(r => r.role === "Maktab rahbari");
       const leaderHtml = leaderRows.length
         ? leaderRows
             .map((r, idx) => {
-              const pctVal = typeof r.pct === "number"
-                ? r.pct
-                : (r.maxScore ? Math.round((Number(r.score || 0) / Number(r.maxScore)) * 100) : 0);
+              const pctVal =
+                typeof r.pct === "number" && Number.isFinite(r.pct)
+                  ? r.pct
+                  : computeSafePercent(r.score, r.maxScore);
               const leaderConclusion =
                 pctVal >= 80
                   ? "Boshqaruv va metodik tahlil kompetensiyasi yuqori; boshqa maktablarga namuna."
@@ -3070,13 +3077,13 @@
             .join("")
         : `<tr><td colspan="11">Hozircha "Maktab rahbari" roli bo'yicha yakunlangan test natijalari qayd etilmagan.</td></tr>`;
 
-      // 3. Barcha test natijalari va test tahlili
       const allResultsHtml = safeRows.length
         ? safeRows
             .map((r, idx) => {
-              const pctVal = typeof r.pct === "number"
-                ? r.pct
-                : (r.maxScore ? Math.round((Number(r.score || 0) / Number(r.maxScore)) * 100) : 0);
+              const pctVal =
+                typeof r.pct === "number" && Number.isFinite(r.pct)
+                  ? r.pct
+                  : computeSafePercent(r.score, r.maxScore);
               return `
                 <tr>
                   <td>${idx + 1}</td>
@@ -3098,39 +3105,32 @@
             .join("")
         : `<tr><td colspan="14">Hozircha saqlangan test natijalari mavjud emas.</td></tr>`;
 
-      // 4. Aniqlangan bo'shliqlar va ularni to'ldirish yuzasidan tavsiyalar
       const collectedGaps = [];
       safeRows.forEach(r => {
         if (r.gaps && !r.gaps.includes("Jiddiy bo'shliq aniqlanmadi")) {
-          collectedGaps.push({
-            schoolId: r.schoolId,
-            role: r.role,
-            name: r.name,
-            subject: r.subject,
-            gap: r.gaps
-          });
+          collectedGaps.push(r.gaps);
         }
       });
 
       const recommendationsRows = [
         {
           area: "1-bosqich (Fan mazmuni va nazariy asoslar)",
-          finding: collectedGaps.filter(g => g.gap.includes("1-bosqich")).length > 0
-            ? `${collectedGaps.filter(g => g.gap.includes("1-bosqich")).length} ta natijada 1-bosqich mavzularida bo'shliq qayd etildi.`
+          finding: collectedGaps.filter(g => g.includes("1-bosqich")).length > 0
+            ? `${collectedGaps.filter(g => g.includes("1-bosqich")).length} ta natijada 1-bosqich mavzularida bo'shliq qayd etildi.`
             : "Mavzular bo'yicha formulalar, qoidalar va tushunchalarni muntazam mustahkamlash talab etiladi.",
           action: "Har bir mavzu yakunida diagnostik xarita tuzish, xatolar ustida ishlash va qo'shimcha amaliy mashqlar to'plamini berish."
         },
         {
           area: "2-bosqich (Pedagogik mahorat, boshqaruv va psixologik tayyorgarlik)",
-          finding: collectedGaps.filter(g => g.gap.includes("2-bosqich")).length > 0
-            ? `${collectedGaps.filter(g => g.gap.includes("2-bosqich")).length} ta natijada 2-bosqich (pedagogik/boshqaruv/psixologik) yo'nalishida bo'shliq aniqlandi.`
+          finding: collectedGaps.filter(g => g.includes("2-bosqich")).length > 0
+            ? `${collectedGaps.filter(g => g.includes("2-bosqich")).length} ta natijada 2-bosqich (pedagogik/boshqaruv/psixologik) yo'nalishida bo'shliq aniqlandi.`
             : "Dars tahlili, differensial yondashuv va o'quvchi/jamoa psixologik qo'llab-quvvatlashini kuchaytirish lozim.",
           action: "Maktab rahbarlari va o'qituvchilar o'rtasida ochiq darslar, mentorlik (ustoz-shogird) va keys-tahlil mashg'ulotlarini yo'lga qo'yish."
         },
         {
           area: "Murakkab va tahliliy masalalar / Diagramma va grafiklar",
-          finding: collectedGaps.filter(g => g.gap.includes("Murakkab") || g.gap.includes("O'rta")).length > 0
-            ? `${collectedGaps.filter(g => g.gap.includes("Murakkab") || g.gap.includes("O'rta")).length} ta natijada O'rta/Murakkab savollarda ko'rsatkich pastroq chiqdi.`
+          finding: collectedGaps.filter(g => g.includes("Murakkab") || g.includes("O'rta")).length > 0
+            ? `${collectedGaps.filter(g => g.includes("Murakkab") || g.includes("O'rta")).length} ta natijada O'rta/Murakkab savollarda ko'rsatkich pastroq chiqdi.`
             : "Tahliliy tafakkur va grafik/diagramma bilan ishlash ko'nikmalarini bosqichma-bosqich oshirish.",
           action: "Finlyandiya baholash metodikasiga muvofiq savol shartidagi sonlar asosida chizmalar/jadvallar tahlilini o'rgatish va 30–60–90 kunlik reja asosida ishlash."
         },
@@ -3246,8 +3246,12 @@
       ];
       const lines = [
         headers.join(","),
-        ...rows.map(r =>
-          [
+        ...rows.map(r => {
+          const pctVal =
+            typeof r.pct === "number" && Number.isFinite(r.pct)
+              ? r.pct
+              : computeSafePercent(r.score, r.maxScore);
+          return [
             r.schoolId,
             `"${r.system || getSchoolSystemLabel(r.schoolId)}"`,
             `"${r.role}"`,
@@ -3256,13 +3260,13 @@
             `"${r.subject}"`,
             r.score,
             r.maxScore,
-            `${r.pct ?? 0}%`,
+            `${pctVal}%`,
             `"${r.stage1 || ""}"`,
             `"${r.stage2 || ""}"`,
             `"${(r.gaps || "").replace(/"/g, '""')}"`,
             r.date
-          ].join(",")
-        )
+          ].join(",");
+        })
       ];
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
@@ -3274,9 +3278,6 @@
       showToast(".CSV hisobot yuklab olindi!");
     }
 
-    /*************************************************************************
-     * 10. BOSHLANG'ICH ISHGA TUSHIRISH
-     *************************************************************************/
     window.addEventListener("DOMContentLoaded", () => {
       loadInitialPlatformState();
       populateDropdowns();

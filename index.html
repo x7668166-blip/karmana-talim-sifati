@@ -1,405 +1,107 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <!-- Viewport va UTF-8 sozlamalari -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KARMANA TA'LIM SIFATI — 33 Maktab Interaktiv Prototipi</title>
+  <title>Karmana Tumani Ta'lim Sifati Platformasi — 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #1E40AF;
-      --primary-dark: #1E3A8A;
-      --accent: #059669;
-      --bg-canvas: #F1F5F9;
-      --surface: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ratingEntrance {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes abiturEntrance {
+      0% { opacity: 0; transform: translateX(18px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes langEntrance {
+      0% { opacity: 0; transform: scale(0.965) translateY(12px); }
+      65% { opacity: 1; transform: scale(1.008) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes cardPressPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.972); }
+      100% { transform: scale(1); }
     }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--ink);
-      overflow-x: hidden;
-      padding-bottom: 5.5rem;
-    }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    .fx-rating-enter { animation: ratingEntrance 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .fx-abitur-enter { animation: abiturEntrance 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .fx-lang-enter { animation: langEntrance 0.4s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+    .home-card-press { animation: cardPressPulse 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .svg-box svg {
-      width: 100%;
-      height: auto;
-    }
-
-    @keyframes animRatingBurst {
-      0% {
-        opacity: 0;
-        transform: perspective(900px) scale(0.9) rotateX(8deg) translateY(28px);
-        border-color: rgba(16, 185, 129, 0.95);
-        box-shadow:
-          0 0 0 0 rgba(16, 185, 129, 0.55),
-          0 0 0 12px rgba(245, 158, 11, 0.25),
-          0 25px 50px -12px rgba(15, 23, 42, 0.35);
-      }
-      55% {
-        opacity: 1;
-        transform: perspective(900px) scale(1.015) rotateX(0deg) translateY(-4px);
-        border-color: rgba(245, 158, 11, 0.85);
-        box-shadow:
-          0 0 0 8px rgba(16, 185, 129, 0.28),
-          0 0 36px 4px rgba(245, 158, 11, 0.35),
-          0 24px 48px -12px rgba(30, 64, 175, 0.28);
-      }
-      100% {
-        opacity: 1;
-        transform: perspective(900px) scale(1) rotateX(0deg) translateY(0);
-        border-color: #E2E8F0;
-        box-shadow:
-          0 0 0 0 rgba(16, 185, 129, 0),
-          0 10px 25px -5px rgba(15, 23, 42, 0.12);
-      }
-    }
-
-    @keyframes animAbituriyentOrbit {
-      0% {
-        opacity: 0;
-        transform: translateX(42px) scale(0.93);
-        border-color: rgba(139, 92, 246, 0.95);
-        box-shadow:
-          0 0 0 0 rgba(99, 102, 241, 0.6),
-          0 0 0 14px rgba(139, 92, 246, 0.24),
-          0 24px 48px -12px rgba(49, 46, 129, 0.38);
-      }
-      58% {
-        opacity: 1;
-        transform: translateX(-6px) scale(1.012);
-        border-color: rgba(99, 102, 241, 0.85);
-        box-shadow:
-          0 0 0 9px rgba(139, 92, 246, 0.3),
-          0 0 38px 4px rgba(99, 102, 241, 0.38),
-          0 22px 44px -10px rgba(79, 70, 229, 0.28);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-        border-color: #E2E8F0;
-        box-shadow:
-          0 0 0 0 rgba(99, 102, 241, 0),
-          0 10px 25px -5px rgba(15, 23, 42, 0.12);
-      }
-    }
-
-    @keyframes animLangWave {
-      0% {
-        opacity: 0;
-        transform: translateY(-24px) scale(0.94);
-        border-color: rgba(6, 182, 212, 0.95);
-        box-shadow:
-          0 0 0 0 rgba(14, 165, 233, 0.62),
-          0 0 0 14px rgba(6, 182, 212, 0.25),
-          0 24px 50px -12px rgba(8, 145, 178, 0.38);
-      }
-      52% {
-        opacity: 1;
-        transform: translateY(6px) scale(1.015);
-        border-color: rgba(14, 165, 233, 0.9);
-        box-shadow:
-          0 0 0 10px rgba(6, 182, 212, 0.32),
-          0 0 40px 5px rgba(14, 165, 233, 0.4),
-          0 22px 46px -10px rgba(5, 150, 105, 0.26);
-      }
-      78% {
-        transform: translateY(-3px) scale(1.004);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        border-color: #E2E8F0;
-        box-shadow:
-          0 0 0 0 rgba(14, 165, 233, 0),
-          0 10px 25px -5px rgba(15, 23, 42, 0.12);
-      }
-    }
-
-    @keyframes diagonalLightBeam {
-      0% {
-        transform: translateX(-165%) translateY(-25%) rotate(-18deg) skewX(-20deg);
-        opacity: 0;
-      }
-      22% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translateX(260%) translateY(25%) rotate(-18deg) skewX(-20deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes scanShimmerSweep {
-      0% {
-        transform: translateX(-150%) skewX(-24deg);
-        opacity: 0;
-      }
-      28% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateX(250%) skewX(-24deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes horizontalNeonStreak {
-      0% {
-        transform: translateX(-160%) scaleY(0.7);
-        opacity: 0;
-      }
-      30% {
-        opacity: 0.95;
-        transform: translateX(-10%) scaleY(1.1);
-      }
-      100% {
-        transform: translateX(240%) scaleY(0.85);
-        opacity: 0;
-      }
-    }
-
-    @keyframes fxChildPop {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes homeCardFlashPulse {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55);
-      }
-      45% {
-        transform: scale(0.975);
-        box-shadow: 0 0 0 10px rgba(37, 99, 235, 0.22);
-      }
-      100% {
-        transform: scale(1.01);
-        box-shadow: 0 0 0 18px rgba(37, 99, 235, 0);
-      }
-    }
-
-    .home-card-press {
-      animation: homeCardFlashPulse 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .fx-rating-enter {
-      position: relative;
-      overflow: hidden;
-      animation: animRatingBurst 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity, box-shadow;
-    }
-
-    .fx-abitur-enter {
-      position: relative;
-      overflow: hidden;
-      animation: animAbituriyentOrbit 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity, box-shadow;
-    }
-
-    .fx-lang-enter {
-      position: relative;
-      overflow: hidden;
-      animation: animLangWave 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
-      will-change: transform, opacity, box-shadow;
-    }
-
-    .fx-rating-enter::before {
-      content: "";
-      position: absolute;
-      inset: -20%;
-      width: 44%;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(167, 243, 208, 0.55) 45%,
-        rgba(253, 230, 138, 0.75) 55%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 20;
-      animation: diagonalLightBeam 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .fx-abitur-enter::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 48%;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(199, 210, 254, 0.65) 50%,
-        rgba(233, 213, 255, 0.55) 75%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 20;
-      animation: scanShimmerSweep 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .fx-lang-enter::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      width: 52%;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(165, 243, 252, 0.75) 50%,
-        rgba(167, 243, 208, 0.6) 80%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 20;
-      animation: horizontalNeonStreak 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .fx-rating-enter > *,
-    .fx-abitur-enter > *,
-    .fx-lang-enter > * {
-      animation: fxChildPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .fx-rating-enter > *:nth-child(1),
-    .fx-abitur-enter > *:nth-child(1),
-    .fx-lang-enter > *:nth-child(1) {
-      animation-delay: 0.05s;
-    }
-    .fx-rating-enter > *:nth-child(2),
-    .fx-abitur-enter > *:nth-child(2),
-    .fx-lang-enter > *:nth-child(2) {
-      animation-delay: 0.13s;
-    }
-    .fx-rating-enter > *:nth-child(3),
-    .fx-abitur-enter > *:nth-child(3),
-    .fx-lang-enter > *:nth-child(3) {
-      animation-delay: 0.21s;
-    }
-    .fx-rating-enter > *:nth-child(4),
-    .fx-abitur-enter > *:nth-child(4),
-    .fx-lang-enter > *:nth-child(4) {
-      animation-delay: 0.29s;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .home-card-press,
-      .fx-rating-enter,
-      .fx-abitur-enter,
-      .fx-lang-enter,
-      .fx-rating-enter::before,
-      .fx-abitur-enter::before,
-      .fx-lang-enter::before,
-      .fx-rating-enter > *,
-      .fx-abitur-enter > *,
-      .fx-lang-enter > * {
-        animation: none;
-        will-change: auto;
-      }
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #E2E8F0;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 9999px;
-    }
+    .option-card { transition: all 0.15s ease; }
+    .option-card:hover:not(:disabled) { transform: translateX(2px); }
+    .svg-box svg { width: 100%; height: auto; max-height: 230px; display: block; margin: 0 auto; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-24">
 
-  <!-- YUQORI HEADER VA FAQAT BOSH SAHIFADA KO'RINADIGAN ADMIN TUGMASI -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-800 via-blue-700 to-indigo-800 text-white flex items-center justify-center font-black text-sm shadow shrink-0">
-          KT
+  <!-- YUQORI SARLAVHA PANELI -->
+  <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black flex items-center justify-center text-lg shadow">
+          K
         </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-sm sm:text-base font-black text-slate-900 tracking-tight truncate">
-              KARMANA TA'LIM SIFATI
-            </h1>
-            <span id="headerActiveSchoolBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
-              1-maktab · Yangi baholashdagi maktab
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-500 truncate">
-            Karmana tumani, Navoiy viloyati · 33 maktab · To'liq tizim
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">
+            Karmana Tumani Ta'lim Sifati Platformasi
+          </h1>
+          <p class="text-[11px] sm:text-xs text-blue-200">
+            33 maktab · Finlyandiya metodikasi · 2026 BBA/DTM va Attestatsiya tizimi
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="headerActiveSchoolBadge" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 border border-white/20">
+          1-maktab · Yangi baholashdagi maktab
+        </span>
         <button
           type="button"
           id="adminHeaderBtn"
           onclick="openAdminModal()"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
-          Admin panel
+          class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow transition cursor-pointer">
+          Admin
         </button>
       </div>
     </div>
   </header>
 
-  <!-- XABARNOMA BANNERI -->
-  <div id="toastBanner" role="status" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3">
-    <span id="toastMessage">Xabar</span>
-    <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-extrabold px-1">✕</button>
+  <!-- XABARNOMA (TOAST) -->
+  <div id="toastBanner" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3 fade-in">
+    <span class="text-amber-400 font-bold text-sm">!</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium leading-snug flex-1"></p>
+    <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
   </div>
 
-  <!-- ASOSIY ISH MAYDONI -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+  <!-- ASOSIY KONTENT -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 space-y-6 flex-1">
 
-    <!-- DOIMIY ZUHRA AI MENTOR KARTASI -->
-    <section class="bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-blue-800/60">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-start gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
-              <circle cx="32" cy="32" r="29" fill="#2563EB" />
-              <path d="M15 51 C16 38, 48 38, 49 51" fill="#BFDBFE" />
-              <circle cx="32" cy="24" r="10.5" fill="#FDE68A" />
-              <path d="M21.5 22 C21.5 12, 42.5 12, 42.5 22 C41 18, 23 18, 21.5 22 Z" fill="#1E293B" />
-              <circle cx="28.5" cy="24.5" r="1.6" fill="#0F172A" />
-              <circle cx="35.5" cy="24.5" r="1.6" fill="#0F172A" />
-              <path d="M28.5 29 Q32 32.5 35.5 29" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round" />
-            </svg>
+    <!-- ZUHRA AI MENTOR KARTASI -->
+    <section aria-label="Zuhra AI Mentor" class="bg-gradient-to-r from-indigo-50 via-blue-50 to-sky-50 border border-blue-200/80 rounded-3xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-700 to-indigo-800 text-white font-black flex items-center justify-center text-base shrink-0 shadow">
+            AI
           </div>
-
-          <div class="space-y-1">
+          <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="font-extrabold text-sm sm:text-base tracking-tight">Zuhra AI Mentor</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
-                Finlyandiya innovatsiyasi
-              </span>
-              <span id="zuhraXpBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+              <span class="text-sm font-extrabold text-blue-950">Zuhra AI · Finlyandiya Pedagogik Mentori</span>
+              <span id="zuhraXpBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
                 120 XP · 3 kunlik seriya
               </span>
-              <span id="zuhraProfileBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-blue-100 border border-white/15">
-                O'quvchi · BBA/DTM
+              <span id="zuhraProfileBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-900 border border-blue-200">
+                O'quvchi · 11-sinf (17 yosh) · BBA/DTM (30 savol · 50.0 ball)
               </span>
             </div>
-            <p id="zuhraMentorText" class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+            <p id="zuhraMentorText" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
               Finlyandiya tajribasida baholash jazolash emas, balki o'quvchi tafakkurini rivojlantirish vositasidir. Har bir diagramma savol shartidagi sonlar asosida chiziladi.
             </p>
           </div>
@@ -408,188 +110,172 @@
         <button
           type="button"
           onclick="cycleZuhraTip()"
-          class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/20 whitespace-nowrap transition">
-          Keyingi tajriba →
+          class="self-start md:self-center px-4 py-2 rounded-xl bg-white hover:bg-blue-50 text-blue-900 border border-blue-200 text-xs font-extrabold shadow-sm transition shrink-0 cursor-pointer">
+          Yangi maslahat (+10 XP)
         </button>
       </div>
     </section>
 
-    <!-- MODUL 1: 4-QADAMLIK DIAGNOSTIKA -->
-    <section id="module-workflow" class="space-y-4">
-      <div class="grid grid-cols-4 gap-1.5 sm:gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
-        <button type="button" id="stepBtn-1" onclick="goToStep(1)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-center bg-blue-800 text-white transition">
-          1-QADAM<span class="hidden sm:inline"> · Bosh sahifa</span>
-        </button>
-        <button type="button" id="stepBtn-2" onclick="goToStep(2)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          2-QADAM<span class="hidden sm:inline"> · Maktab/Rol</span>
-        </button>
-        <button type="button" id="stepBtn-3" onclick="goToStep(3)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          3-QADAM<span class="hidden sm:inline"> · Test</span>
-        </button>
-        <button type="button" id="stepBtn-4" onclick="goToStep(4)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-          4-QADAM<span class="hidden sm:inline"> · Natija & Tahlil</span>
-        </button>
+    <!-- ASOSIY BO'LIMLAR KARTALARI (FAQAT BOSH SAHIFADA KO'RINADI) -->
+    <section id="mainSectionCardsGrid" aria-label="Asosiy bo'limlar" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <button
+        type="button"
+        onclick="openAnimatedModule('ranking', this)"
+        class="group text-left bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-400 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 cursor-pointer">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-900">
+            33 MAKTAB · REYTING
+          </span>
+          <h2 class="text-base sm:text-lg font-black text-slate-900 group-hover:text-blue-900">
+            Maktablar reytingi va statistika
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            1–26-maktablar (yangi baholash) va 27–33-maktablar (an'anaviy baholash) ko'rsatkichlari hamda tuman umumiy statistikasi.
+          </p>
+        </div>
+        <span class="text-xs font-extrabold text-blue-800">Reytingni ochish →</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="openAnimatedModule('abituriyent', this)"
+        class="group text-left bg-white hover:bg-indigo-50/40 border border-slate-200 hover:border-indigo-400 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 cursor-pointer">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-900">
+            189.0 BALL · 90 SAVOL
+          </span>
+          <h2 class="text-base sm:text-lg font-black text-slate-900 group-hover:text-indigo-900">
+            Abituriyent Kartasi
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            3 majburiy fan (33.0 ball) va 2 asosiy fan (93.0 + 63.0 = 156.0 ball) bo'yicha to'liq 90 savollik kirish sinovi.
+          </p>
+        </div>
+        <span class="text-xs font-extrabold text-indigo-800">Sinovni boshlash →</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="openAnimatedModule('xorijiy', this)"
+        class="group text-left bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-400 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 cursor-pointer">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-900">
+            100.0 BALL · JAMOAVIY
+          </span>
+          <h2 class="text-base sm:text-lg font-black text-slate-900 group-hover:text-emerald-900">
+            Xorijiy Til Tanlovi va Laboratoriya
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            5 a'zolik 1- va 2-jamoalar bellashuvi, 30 savollik ingliz tili testi hamda interaktiv lug'at va grammatika laboratoriyasi.
+          </p>
+        </div>
+        <span class="text-xs font-extrabold text-emerald-800">Tanlovni ochish →</span>
+      </button>
+    </section>
+
+    <!-- MODUL 1: ASOSIY 4 QADAMLIK ISH JARAYONI -->
+    <section id="module-workflow" class="space-y-5 fade-in">
+      <div class="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200 shadow-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" id="stepBtn-1" onclick="goToStep(1)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-center bg-blue-800 text-white transition cursor-pointer">
+            1-QADAM · Bosh sahifa
+          </button>
+          <button type="button" id="stepBtn-2" onclick="goToStep(2)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            2-QADAM · Maktab va rol
+          </button>
+          <button type="button" id="stepBtn-3" onclick="goToStep(3)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            3-QADAM · Test sinovi
+          </button>
+          <button type="button" id="stepBtn-4" onclick="goToStep(4)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+            4-QADAM · Natija va tahlil
+          </button>
+        </div>
       </div>
 
       <!-- 1-QADAM: BOSH SAHIFA -->
-      <div id="stepPanel-1" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
-              Karmana tumani · 33 maktab · Izolyatsiyalangan tizim
-            </span>
-            <h2 class="text-lg sm:text-xl font-black text-slate-900">
-              Ta'lim sifatini baholash va shaxsiy rivojlanish platformasi
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600">
-              1–26-maktablar <strong>Yangi baholashdagi maktab</strong>, 27–33-maktablar <strong>An'anaviy baholashdagi maktab</strong> sifatida toifalanadi.
-            </p>
+      <div id="stepPanel-1" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
+        <div class="space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-800 border border-blue-200">
+            Karmana tumani · 33 ta umumta'lim maktabi
+          </span>
+          <h2 class="text-xl sm:text-3xl font-black text-slate-900 leading-tight">
+            Ta'lim sifatini baholash va metodik qo'llab-quvvatlash platformasi
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
+            O'quvchilar uchun 30 savollik (50.0 ball) BBA/DTM tahliliy sinovlari va o'qituvchilar uchun 40 savollik attestatsiya testlari (1- va 2-bosqich mezonlari asosida).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">Yangi baholash tizimi</div>
+            <div class="text-xl font-black text-blue-900 mt-1">1–26-maktablar</div>
+            <div class="text-xs text-slate-600 mt-0.5">26 ta umumta'lim maktabi</div>
           </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">An'anaviy baholash tizimi</div>
+            <div class="text-xl font-black text-indigo-900 mt-1">27–33-maktablar</div>
+            <div class="text-xs text-slate-600 mt-0.5">7 ta umumta'lim maktabi</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500">Test formatlari</div>
+            <div class="text-xl font-black text-emerald-800 mt-1">30 / 40 / 90 savol</div>
+            <div class="text-xs text-slate-600 mt-0.5">BBA/DTM · Attestatsiya · Abituriyent</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
           <button
             type="button"
             onclick="goToStep(2)"
-            class="px-5 py-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow transition shrink-0">
-            Maktab va rolni tanlash →
+            class="min-h-[48px] px-6 py-3 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-sm font-extrabold shadow-md transition cursor-pointer">
+            2-QADAM: Maktab va rolni tanlash →
           </button>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">Karmana maktablari</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">33 ta</div>
-            <div class="text-[11px] font-bold text-blue-700 mt-1">26 Yangi baholash · 7 An'anaviy baholash</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">O'quvchi (BBA/DTM)</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">30 savol</div>
-            <div class="text-[11px] font-bold text-emerald-700 mt-1">Oddiy · O'rta · Murakkab (50.0 ball)</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">O'qituvchi (Attestatsiya)</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">40 savol</div>
-            <div class="text-[11px] font-bold text-indigo-700 mt-1">2 ball (80) · Mus/Jism 1 ball (40)</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="text-xs font-semibold text-slate-500">Vizual & Takrorlanmas</div>
-            <div class="text-2xl font-black text-emerald-700 mt-1">100% Mos</div>
-            <div class="text-[11px] font-bold text-slate-600 mt-1">4 xil variant · Noyob bank</div>
-          </div>
-        </div>
-
-        <div id="mainSectionCardsGrid" class="pt-2 border-t border-slate-100 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-black text-slate-900">
-              Asosiy bo'limlar (33 Maktab Reytingi · Abituriyent Kartasi · Xorijiy Til Tanlovi)
-            </h3>
-            <span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
-              Kinetik animatsiya bilan kirish
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <button
-              type="button"
-              onclick="openAnimatedModule('ranking', this)"
-              class="group text-left p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-blue-50 via-white to-slate-50 hover:from-blue-100/70 hover:to-white border-2 border-blue-200 hover:border-blue-500 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-blue-800 text-white">
-                  01 · Reyting va Statistika
-                </span>
-                <div class="text-lg sm:text-xl font-black text-slate-900 group-hover:text-blue-900 transition">
-                  33 Maktab Reytingi
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  1–26 Yangi baholashdagi maktab va 27–33 An'anaviy baholashdagi maktab ko'rsatkichlari hamda tuman statistikasi.
-                </p>
-              </div>
-              <div class="text-xs sm:text-sm font-extrabold text-blue-800 flex items-center justify-between pt-2 border-t border-blue-100">
-                <span>Bo'limga kirish</span>
-                <span class="group-hover:translate-x-1 transition">→</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onclick="openAnimatedModule('abituriyent', this)"
-              class="group text-left p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-slate-50 hover:from-indigo-100/70 hover:to-white border-2 border-indigo-200 hover:border-indigo-500 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-700 text-white">
-                  02 · 189.0 Ball · 90 Savol
-                </span>
-                <div class="text-lg sm:text-xl font-black text-slate-900 group-hover:text-indigo-900 transition">
-                  Abituriyent Kartasi
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  3 ta majburiy fan (33.0 ball) va 2 ta asosiy fan (156.0 ball) bo'yicha 90 savollik OTM kirish sinovi.
-                </p>
-              </div>
-              <div class="text-xs sm:text-sm font-extrabold text-indigo-800 flex items-center justify-between pt-2 border-t border-indigo-100">
-                <span>Kartani ochish</span>
-                <span class="group-hover:translate-x-1 transition">→</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onclick="openAnimatedModule('xorijiy', this)"
-              class="group text-left p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-slate-50 hover:from-emerald-100/70 hover:to-white border-2 border-emerald-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white">
-                  03 · 100.0 Ball · Tanlov & Lab
-                </span>
-                <div class="text-lg sm:text-xl font-black text-slate-900 group-hover:text-emerald-900 transition">
-                  Xorijiy Til Tanlovi
-                </div>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  5 a'zolik 1- va 2-jamoalar bellashuvi, AI random tanlov, 30 savollik test va interaktiv til laboratoriyasi.
-                </p>
-              </div>
-              <div class="text-xs sm:text-sm font-extrabold text-emerald-800 flex items-center justify-between pt-2 border-t border-emerald-100">
-                <span>Tanlovga kirish</span>
-                <span class="group-hover:translate-x-1 transition">→</span>
-              </div>
-            </button>
-          </div>
         </div>
       </div>
 
-      <!-- 2-QADAM: MAKTAB, ROL VA FAN SOZLAMALARI -->
-      <div id="stepPanel-2" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- 2-QADAM: MAKTAB VA ROL SOZLAMALARI -->
+      <div id="stepPanel-2" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">2-Qadam: Maktab, rol, sinf/yosh va fanni tanlang</h2>
-            <p class="text-xs text-slate-500">
-              O'quvchi uchun 30 savollik (50.0 ball) BBA/DTM testi, O'qituvchi uchun Attestatsiya tartibida 40 savollik test (2 ball = 80 ball; Musiqa madaniyati va Jismoniy tarbiya = 1 ball = 40 ball) shakllanadi.
-            </p>
+            <h2 class="text-lg sm:text-2xl font-black text-slate-900">2-QADAM · Maktab, rol va fan sozlamalari</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Har bir maktab, rol va foydalanuvchi uchun alohida ma'lumotlar saqlanadi.</p>
           </div>
           <span id="step2SchoolSystemBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
             Yangi baholashdagi maktab
           </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div>
-            <label for="wfSchoolSelect" class="block text-xs font-bold text-slate-700 mb-1">Maktab (1–33-maktab)</label>
-            <select id="wfSchoolSelect" onchange="syncSchoolSelection()" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-700"></select>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label for="wfSchoolSelect" class="block text-xs font-extrabold text-slate-700">Maktabni tanlang (1–33)</label>
+            <select id="wfSchoolSelect" onchange="syncSchoolSelection()" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-bold text-slate-900"></select>
           </div>
 
-          <div>
-            <label for="wfRoleSelect" class="block text-xs font-bold text-slate-700 mb-1">Rol</label>
-            <select id="wfRoleSelect" onchange="syncRoleSelection()" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-700">
+          <div class="space-y-1.5">
+            <label for="wfRoleSelect" class="block text-xs font-extrabold text-slate-700">Foydalanuvchi roli</label>
+            <select id="wfRoleSelect" onchange="syncRoleSelection(true)" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-bold text-blue-900">
               <option value="O'quvchi">O'quvchi (BBA/DTM · 30 savol)</option>
               <option value="O'qituvchi">O'qituvchi (Attestatsiya · 40 savol)</option>
             </select>
           </div>
 
-          <div>
-            <label for="wfNameInput" class="block text-xs font-bold text-slate-700 mb-1">F.I.Sh</label>
-            <input id="wfNameInput" type="text" placeholder="Masalan: Karimova Aziza" class="w-full p-3 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-700" />
+          <div class="space-y-1.5">
+            <label for="wfSubjectSelect" class="block text-xs font-extrabold text-slate-700">Fan</label>
+            <select id="wfSubjectSelect" onchange="onWfSubjectChange()" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-bold text-slate-900"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label for="wfNameInput" class="block text-xs font-extrabold text-slate-700">F.I.Sh (ixtiyoriy)</label>
+            <input id="wfNameInput" type="text" placeholder="Masalan: Azizbek Karimov" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
           </div>
 
-          <div id="wfStudentFields" class="grid grid-cols-2 gap-2">
-            <div>
-              <label for="wfGradeSelect" class="block text-xs font-bold text-slate-700 mb-1">Sinf (7–11-sinf)</label>
-              <select id="wfGradeSelect" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+          <div id="wfStudentFields" class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="wfGradeSelect" class="block text-xs font-extrabold text-slate-700">Sinf</label>
+              <select id="wfGradeSelect" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold">
                 <option value="7-sinf">7-sinf</option>
                 <option value="8-sinf">8-sinf</option>
                 <option value="9-sinf">9-sinf</option>
@@ -597,194 +283,167 @@
                 <option value="11-sinf" selected>11-sinf</option>
               </select>
             </div>
-            <div>
-              <label for="wfAgeInput" class="block text-xs font-bold text-slate-700 mb-1">Yosh</label>
-              <input id="wfAgeInput" type="number" min="12" max="75" value="17" class="w-full p-3 rounded-xl border border-slate-300 text-sm font-semibold" />
+            <div class="space-y-1.5">
+              <label for="wfAgeInput" class="block text-xs font-extrabold text-slate-700">Yoshi</label>
+              <input id="wfAgeInput" type="number" min="12" max="22" value="17" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
             </div>
           </div>
 
-          <div id="wfTeacherFields" class="hidden grid-cols-2 gap-2">
-            <div>
-              <label for="wfCategorySelect" class="block text-xs font-bold text-slate-700 mb-1">Malaka toifasi</label>
-              <select id="wfCategorySelect" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+          <div id="wfTeacherFields" class="hidden md:col-span-2 grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="wfCategorySelect" class="block text-xs font-extrabold text-slate-700">Malaka toifasi</label>
+              <select id="wfCategorySelect" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold">
                 <option value="Mutaxassis">Mutaxassis</option>
                 <option value="Ikkinchi toifa">Ikkinchi toifa</option>
                 <option value="Birinchi toifa">Birinchi toifa</option>
                 <option value="Oliy toifa" selected>Oliy toifa</option>
               </select>
             </div>
-            <div>
-              <label for="wfExpInput" class="block text-xs font-bold text-slate-700 mb-1">Pedagogik staj (yil)</label>
-              <input id="wfExpInput" type="number" min="1" max="45" value="9" class="w-full p-3 rounded-xl border border-slate-300 text-sm font-semibold" />
+            <div class="space-y-1.5">
+              <label for="wfExpInput" class="block text-xs font-extrabold text-slate-700">Pedagogik staj (yil)</label>
+              <input id="wfExpInput" type="number" min="0" max="50" value="9" class="w-full p-3 rounded-2xl border border-slate-300 bg-white text-sm font-semibold" />
             </div>
-          </div>
-
-          <div class="sm:col-span-2 lg:col-span-1">
-            <label for="wfSubjectSelect" class="block text-xs font-bold text-slate-700 mb-1">Fan (13 ta fan)</label>
-            <select id="wfSubjectSelect" onchange="onWfSubjectChange()" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-bold text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-700"></select>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
-          <div id="wfModeSummary" class="text-xs text-slate-600 font-medium">
-            Rejim: <strong>O'quvchi (BBA/DTM)</strong> · Oddiy, O'rta va Murakkab savollar = 50.0 ball
-          </div>
-          <button
-            type="button"
-            id="startDiagBtn"
-            onclick="startDiagnosticTest()"
-            class="px-5 py-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs sm:text-sm text-blue-950" id="wfModeSummary">
+          Rejim: <strong>O'quvchi (BBA/DTM · 30 savol)</strong> · Oddiy, O'rta va Murakkab savollar = 50.0 ball
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer">
+            ← 1-Qadamga qaytish
+          </button>
+          <button type="button" id="startDiagBtn" onclick="startDiagnosticTest()" class="min-h-[48px] px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer">
             30 savollik testni boshlash →
           </button>
         </div>
       </div>
 
-      <!-- 3-QADAM: TEST SAVOLLARI MAYDONI -->
-      <div id="stepPanel-3" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div>
+      <!-- 3-QADAM: TEST SINOVI -->
+      <div id="stepPanel-3" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span id="diagSubjectTag" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-800 text-white">Matematika</span>
-              <span id="diagRoleTag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">O'quvchi · BBA/DTM</span>
-              <span id="diagSchoolTag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">1-maktab</span>
+              <span id="diagSubjectTag" class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-blue-900 text-white">Matematika</span>
+              <span id="diagRoleTag" class="px-3 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">O'quvchi</span>
+              <span id="diagSchoolTag" class="px-3 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">1-maktab</span>
             </div>
-            <h3 id="diagTitleHeading" class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
-              30 savollik diagnostik sinov (Maksimal: 50.0 ball)
-            </h3>
+            <h2 id="diagTitleHeading" class="text-lg sm:text-xl font-black text-slate-900">30 savollik test sinovi</h2>
           </div>
 
-          <div class="flex items-center gap-2">
-            <span id="diagProgressBadge" class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold">
+          <div class="flex items-center gap-3">
+            <span id="diagProgressBadge" class="px-3.5 py-2 rounded-2xl bg-slate-100 text-slate-800 text-xs font-extrabold">
               Belgilandi: 0 / 30
             </span>
-            <button
-              type="button"
-              onclick="startDiagnosticTest()"
-              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-              Yangi noyob variant
+            <button type="button" id="diagSubmitPanel" onclick="finishDiagnosticTest()" class="min-h-[44px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+              Testni yakunlash
             </button>
           </div>
         </div>
 
         <div id="diagQuestionsContainer" class="space-y-4"></div>
-
-        <div id="diagSubmitPanel" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div class="text-xs text-slate-600">
-            Testni yakunlagach 1-bosqich (Mutaxassislik fani va kasb standarti) hamda 2-bosqich (Pedagogik mahorat va psixologik tayyorgarlik) tahlili shakllanadi.
-          </div>
-          <button
-            type="button"
-            onclick="finishDiagnosticTest()"
-            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">
-            Testni yakunlash va tahlilni ko'rish
-          </button>
-        </div>
       </div>
 
-      <!-- 4-QADAM: YAKUNIY NATIJA -->
-      <div id="stepPanel-4" class="hidden space-y-4">
-        <div id="diagResultBox" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-          <div class="text-center py-6 text-slate-500 text-sm">
-            3-qadamda testni yakunlaganingizdan so'ng batafsil natija, 1- va 2-bosqich tahlili hamda rivojlanish rejasi shu yerda paydo bo'ladi.
-          </div>
+      <!-- 4-QADAM: NATIJA VA TAHLIL -->
+      <div id="stepPanel-4" class="hidden space-y-5">
+        <div id="diagResultBox" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
+          <p class="text-sm text-slate-600">Natija va individual rivojlanish rejasi test yakunlangach bu yerda ko'rinadi.</p>
         </div>
       </div>
     </section>
 
-    <!-- MODUL 2: 33 MAKTAB REYTINGI -->
-    <section id="module-ranking" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onclick="returnToMainSection()"
-              class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
-              ← Asosiy bo'limga qaytish
+    <!-- MODUL 2: 33 MAKTAB REYTINGI VA STATISTIKA -->
+    <section id="module-ranking" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="returnToMainSection()"
+                class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
+                ← Asosiy bo'limga qaytish
+              </button>
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                33 Maktab · 26 Yangi + 7 An'anaviy
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+              Karmana Tumani Maktablari Reytingi (50.0 ballik tizim)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Qidiruv, baholash toifasi bo'yicha filtrlash va barcha foydalanuvchilarning umumiy statistikasi.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="statsToggleBtn"
+            onclick="toggleAllUsersStatistics()"
+            class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-sm shrink-0 cursor-pointer">
+            Statistik ma'lumotlarni ko'rish
+          </button>
+        </div>
+
+        <div id="allUsersStatsPanel" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+              <div class="text-xs font-bold text-slate-500">33 maktab o'rtacha ko'rsatkichi</div>
+              <div id="statOverallAvg" class="text-xl font-black text-blue-900 mt-1">— / 50.0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+              <div class="text-xs font-bold text-slate-500">Yangi baholash (1–26-maktablar)</div>
+              <div id="statNewAvg" class="text-xl font-black text-emerald-800 mt-1">— / 50.0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+              <div class="text-xs font-bold text-slate-500">An'anaviy baholash (27–33-maktablar)</div>
+              <div id="statTradAvg" class="text-xl font-black text-amber-800 mt-1">— / 50.0</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 mb-2.5">11 ta asosiy fan bo'yicha o'rtacha ko'rsatkichlar</h3>
+            <div id="elevenSubjectsStatGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="rankFilter-all" onclick="setRankingFilter('all')" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white cursor-pointer">
+              Barchasi (33)
             </button>
-            <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-800 border border-blue-200">
-              Karmana tumani · 33 maktab reytingi
-            </span>
+            <button type="button" id="rankFilter-new" onclick="setRankingFilter('new')" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              Yangi baholash (1–26)
+            </button>
+            <button type="button" id="rankFilter-trad" onclick="setRankingFilter('trad')" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              An'anaviy (27–33)
+            </button>
           </div>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
-            Maktablar ko'rsatkichlari va statistik ma'lumotlar
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600">
-            1–26-maktab: Yangi baholashdagi maktab · 27–33-maktab: An'anaviy baholashdagi maktab
-          </p>
+
+          <input
+            id="rankingSearchInput"
+            type="text"
+            oninput="renderSchoolsRanking()"
+            placeholder="Maktab raqamini qidiring (masalan: 12)..."
+            class="w-full sm:w-64 p-2.5 rounded-2xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold"
+          />
         </div>
 
-        <button
-          type="button"
-          id="statsToggleBtn"
-          onclick="toggleAllUsersStatistics()"
-          class="min-h-[48px] px-5 py-3 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-md transition shrink-0">
-          Statistik ma'lumotlarni ko'rish
-        </button>
-      </div>
-
-      <div id="allUsersStatsPanel" class="hidden p-5 sm:p-6 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-            <div class="text-xs sm:text-sm font-bold text-slate-500">Tuman umumiy o'rtacha balli</div>
-            <div id="statOverallAvg" class="text-2xl sm:text-3xl font-black text-blue-900 mt-1">36.4 / 50.0</div>
-            <div class="text-xs text-emerald-700 font-semibold mt-1.5">33 ta maktab kesimida</div>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-emerald-200 shadow-sm">
-            <div class="text-xs sm:text-sm font-bold text-emerald-800">Yangi baholashdagi maktab (1–26)</div>
-            <div id="statNewAvg" class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1">37.6 / 50.0</div>
-            <div class="text-xs text-slate-600 font-medium mt-1.5">26 ta maktab o'rtachasi</div>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="text-xs sm:text-sm font-bold text-amber-800">An'anaviy baholashdagi maktab (27–33)</div>
-            <div id="statTradAvg" class="text-2xl sm:text-3xl font-black text-amber-700 mt-1">32.9 / 50.0</div>
-            <div class="text-xs text-slate-600 font-medium mt-1.5">7 ta maktab o'rtachasi</div>
-          </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-100 text-slate-700 font-extrabold">
+              <tr>
+                <th class="py-3 px-4">O'rin</th>
+                <th class="py-3 px-4">Maktab</th>
+                <th class="py-3 px-4">Baholash tizimi</th>
+                <th class="py-3 px-4 text-right">O'rtacha ball</th>
+                <th class="py-3 px-4 text-right">Ishtirokchilar</th>
+              </tr>
+            </thead>
+            <tbody id="schoolsRankingBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
         </div>
-
-        <div>
-          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-3">
-            11 ta asosiy fan kesimida tuman o'rtacha ko'rsatkichlari (50.0 ballik o'lchov)
-          </h3>
-          <div id="elevenSubjectsStatGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-        </div>
-      </div>
-
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button type="button" id="rankFilter-all" onclick="setRankingFilter('all')" class="min-h-[44px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white shadow-sm">
-            Barchasi (33)
-          </button>
-          <button type="button" id="rankFilter-new" onclick="setRankingFilter('new')" class="min-h-[44px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Yangi baholashdagi maktab (1–26)
-          </button>
-          <button type="button" id="rankFilter-trad" onclick="setRankingFilter('trad')" class="min-h-[44px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
-            An'anaviy baholashdagi maktab (27–33)
-          </button>
-        </div>
-
-        <input
-          id="rankingSearchInput"
-          type="text"
-          oninput="renderSchoolsRanking()"
-          placeholder="Maktab raqami (masalan: 12)..."
-          class="min-h-[44px] w-full lg:w-64 px-4 py-2.5 rounded-2xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-700"
-        />
-      </div>
-
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="bg-slate-100 text-slate-800 font-extrabold border-b border-slate-200">
-              <th class="py-3.5 px-4">O'rin</th>
-              <th class="py-3.5 px-4">Maktab</th>
-              <th class="py-3.5 px-4">Baholash toifasi</th>
-              <th class="py-3.5 px-4 text-right">O'rtacha ball</th>
-              <th class="py-3.5 px-4 text-right">Ishtirokchi</th>
-            </tr>
-          </thead>
-          <tbody id="schoolsRankingBody" class="divide-y divide-slate-100 bg-white"></tbody>
-        </table>
       </div>
     </section>
 
@@ -796,7 +455,7 @@
             <button
               type="button"
               onclick="returnToMainSection()"
-              class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
+              class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
               ← Asosiy bo'limga qaytish
             </button>
             <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
@@ -829,7 +488,7 @@
           <button
             type="button"
             onclick="confirmAbituriyentSubjects()"
-            class="min-h-[50px] px-6 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+            class="min-h-[50px] px-6 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">
             Fanlarni tasdiqlash va 90 savollik testni ochish
           </button>
         </div>
@@ -846,7 +505,7 @@
             <button
               type="button"
               onclick="submitAbituriyentExam()"
-              class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow">
+              class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow cursor-pointer">
               Yakunlash
             </button>
           </div>
@@ -866,7 +525,7 @@
               <button
                 type="button"
                 onclick="returnToMainSection()"
-                class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
+                class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition cursor-pointer">
                 ← Asosiy bo'limga qaytish
               </button>
               <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -883,7 +542,7 @@
           <button
             type="button"
             onclick="randomizeContestTeamsWithAI()"
-            class="min-h-[48px] px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-sm shrink-0">
+            class="min-h-[48px] px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold shadow-sm shrink-0 cursor-pointer">
             AI random jamoa tanlash
           </button>
         </div>
@@ -903,14 +562,14 @@
             <button
               type="button"
               onclick="confirmContestTeams()"
-              class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold">
+              class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
               Jamoalarni tasdiqlash
             </button>
             <button
               type="button"
               id="startContestExamBtn"
               onclick="startContestEnglishExam()"
-              class="hidden min-h-[46px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow">
+              class="hidden min-h-[46px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
               30 savollik testni boshlash →
             </button>
           </div>
@@ -944,7 +603,7 @@
           <button
             type="button"
             onclick="submitContestEnglishExam()"
-            class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold">
+            class="min-h-[46px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
             Testni yakunlash
           </button>
         </div>
@@ -962,10 +621,10 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="setLabTab('vocab')" id="labTab-vocab" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-purple-700 text-white shadow-sm">Lug'at sprinti</button>
-            <button type="button" onclick="setLabTab('dialogue')" id="labTab-dialogue" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">Savol-javob</button>
-            <button type="button" onclick="setLabTab('grammar')" id="labTab-grammar" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">Grammatika</button>
-            <button type="button" onclick="setLabTab('fun')" id="labTab-fun" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">Mini-o'yin</button>
+            <button type="button" onclick="setLabTab('vocab')" id="labTab-vocab" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-purple-700 text-white shadow-sm cursor-pointer">Lug'at sprinti</button>
+            <button type="button" onclick="setLabTab('dialogue')" id="labTab-dialogue" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">Savol-javob</button>
+            <button type="button" onclick="setLabTab('grammar')" id="labTab-grammar" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">Grammatika</button>
+            <button type="button" onclick="setLabTab('fun')" id="labTab-fun" class="min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer">Mini-o'yin</button>
           </div>
         </div>
 
@@ -981,7 +640,7 @@
         type="button"
         id="bottomBackBtn"
         onclick="navigateBackStep()"
-        class="flex-1 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs sm:text-sm font-extrabold border border-slate-300 flex items-center justify-center gap-2 transition">
+        class="flex-1 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs sm:text-sm font-extrabold border border-slate-300 flex items-center justify-center gap-2 transition cursor-pointer">
         <span>←</span>
         <span>Orqaga</span>
       </button>
@@ -993,7 +652,7 @@
       <button
         type="button"
         onclick="returnToMainSection()"
-        class="flex-1 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition">
+        class="flex-1 sm:flex-initial min-h-[44px] px-5 py-2.5 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
         <span>⌂</span>
         <span>Bosh menyu</span>
       </button>
@@ -1005,7 +664,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-slate-900">Admin boshqaruv oynasi</h3>
-        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-800 font-extrabold text-lg">✕</button>
+        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-800 font-extrabold text-lg cursor-pointer">✕</button>
       </div>
 
       <div id="adminAuthBox" class="space-y-3">
@@ -1019,7 +678,7 @@
         <button
           type="button"
           onclick="unlockAdminPanel()"
-          class="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold">
+          class="w-full py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold cursor-pointer">
           Tasdiqlash
         </button>
       </div>
@@ -1034,13 +693,13 @@
           <button
             type="button"
             onclick="downloadResultsFile('csv')"
-            class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+            class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
             .CSV yuklab olish
           </button>
           <button
             type="button"
             onclick="downloadResultsFile('xls')"
-            class="py-2.5 px-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold">
+            class="py-2.5 px-3 rounded-xl bg-blue-800 hover:bg-blue-900 text-white text-xs font-extrabold cursor-pointer">
             .XLS yuklab olish
           </button>
         </div>
@@ -1048,7 +707,7 @@
         <button
           type="button"
           onclick="clearSeenQuestionSignatures()"
-          class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300">
+          class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold border border-amber-300 cursor-pointer">
           Anti-takrorlanish tarixini yangilash
         </button>
       </div>
@@ -1608,7 +1267,7 @@
           const massNum = proton + neutron;
           return {
             topic: "Atom tuzilishi",
-            text: `Atom yadrosida ${proton} ta proton va ${neytronStr(neutron)} ta neytron mavjud. Massaviy sonini toping.`,
+            text: `Atom yadrosida ${proton} ta proton va ${neutron} ta neytron mavjud. Massaviy sonini toping.`,
             ans: `${massNum}`,
             wrong: [`${Math.abs(proton - neutron)}`, `${proton}`, `${massNum + 2}`],
             exp: `A = Z + N = ${proton} + ${neutron} = ${massNum}.`
@@ -1845,10 +1504,6 @@
         }
       ]
     };
-
-    function neytronStr(n) {
-      return `${n}`;
-    }
 
     function createStudentQuestion(subject, difficulty, qIdx) {
       const pts = difficulty === "Oddiy" ? 0.9 : difficulty === "O'rta" ? 1.5 : 2.6;
@@ -2156,8 +1811,8 @@
         if (tab) {
           tab.className =
             n === stepNum
-              ? "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-center bg-blue-800 text-white transition"
-              : "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+              ? "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-center bg-blue-800 text-white transition cursor-pointer"
+              : "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
         }
       });
       syncMainCardsVisibility();
@@ -2328,9 +1983,24 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function scrollToQuestionCard(containerId, targetIdx) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const cards = container.querySelectorAll("article");
+      if (cards[targetIdx]) {
+        cards[targetIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     function renderQuestionCards(containerId, list, answersMap, submitted, scope) {
       const container = document.getElementById(containerId);
       const letters = ["A", "B", "C", "D"];
+      const finishHandler =
+        scope === "diag"
+          ? "finishDiagnosticTest()"
+          : scope === "abit"
+          ? "submitAbituriyentExam()"
+          : "submitContestEnglishExam()";
 
       container.innerHTML = list
         .map((q, idx) => {
@@ -2386,7 +2056,7 @@
                       <button
                         type="button"
                         ${submitted ? "disabled" : `onclick="handleSelectAnswer('${scope}', ${idx}, ${optIdx})"`}
-                        class="option-card w-full text-left p-3 rounded-xl border ${cls} flex items-center gap-3">
+                        class="option-card w-full text-left p-3 rounded-xl border ${cls} flex items-center gap-3 cursor-pointer disabled:cursor-default">
                         <span class="w-7 h-7 rounded-full ${badgeCls} flex items-center justify-center text-xs font-extrabold shrink-0">
                           ${letters[optIdx]}
                         </span>
@@ -2404,6 +2074,33 @@
                     </div>`
                   : ""
               }
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    ${idx === 0 ? "disabled" : `onclick="scrollToQuestionCard('${containerId}', ${idx - 1})"`}
+                    class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold ${idx === 0 ? "text-slate-300 cursor-not-allowed" : "text-slate-700 hover:bg-slate-50 cursor-pointer"}">
+                    ← Ortga
+                  </button>
+                  <button
+                    type="button"
+                    ${idx === list.length - 1 ? "disabled" : `onclick="scrollToQuestionCard('${containerId}', ${idx + 1})"`}
+                    class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold ${idx === list.length - 1 ? "text-slate-300 cursor-not-allowed" : "text-blue-800 hover:bg-blue-50 cursor-pointer"}">
+                    Keyingi savol →
+                  </button>
+                </div>
+                ${
+                  !submitted
+                    ? `<button
+                        type="button"
+                        onclick="${finishHandler}"
+                        class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                        Yakunlash
+                      </button>`
+                    : ""
+                }
+              </div>
             </article>
           `;
         })
@@ -2538,10 +2235,10 @@
         </div>
 
         <div class="flex flex-wrap gap-2 pt-2">
-          <button type="button" onclick="goToStep(3)" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">
+          <button type="button" onclick="goToStep(3)" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">
             ← Savollar izohiga qaytish
           </button>
-          <button type="button" onclick="startDiagnosticTest()" class="px-4 py-2.5 rounded-xl bg-blue-800 text-white text-xs font-bold">
+          <button type="button" onclick="startDiagnosticTest()" class="px-4 py-2.5 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer">
             Yangi noyob test boshlash
           </button>
         </div>
@@ -2613,8 +2310,8 @@
       ["all", "new", "trad"].forEach(t => {
         document.getElementById(`rankFilter-${t}`).className =
           t === filterType
-            ? "min-h-[44px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white shadow-sm"
-            : "min-h-[44px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+            ? "min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white cursor-pointer"
+            : "min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
       });
       savePlatformState();
       renderSchoolsRanking();
@@ -2859,77 +2556,229 @@
       document.getElementById("contestTotal100Val").textContent = `${total100} / 100.0`;
     }
 
+    const LAB_BANK = {
+      vocab: [
+        { word: "Perseverance", hint: "Qiyinchilikka qaramay maqsad sari intilish (matonat)", ans: "matonat" },
+        { word: "Breakthrough", hint: "Fan yoki texnikada katta yangilik / yutuq", ans: "yutuq" },
+        { word: "Reliable", hint: "Ishonchli, so'zida turadigan", ans: "ishonchli" },
+        { word: "Achievement", hint: "Mehnat yoki o'qishdagi muhim muvaffaqiyat", ans: "muvaffaqiyat" }
+      ],
+      dialogue: [
+        {
+          partner: "How have you prepared for the Karmana English Olympiad?",
+          good: "I've been practicing reading and speaking every evening.",
+          bad: "I am practicing yesterday evening for two hours.",
+          goodNote: "Ajoyib javob! Present Perfect Continuous tajribani tabiiy ifodalaydi. (+15 XP)",
+          badNote: "Present Perfect Continuous: I have been practicing... shaklida ishlatiladi."
+        },
+        {
+          partner: "What is your main goal for this school term?",
+          good: "My goal is to improve my academic vocabulary and pass the mock exam.",
+          bad: "My goal is yesterday improve vocabulary.",
+          goodNote: "To'g'ri va ravon gap! Maqsad aniq ifodalangan. (+15 XP)",
+          badNote: "To'g'ri shakl: My goal is to improve my vocabulary..."
+        },
+        {
+          partner: "Could you explain how you solved that problem?",
+          good: "Sure, first I analyzed the data and then checked the formula.",
+          bad: "Sure, first I analyzing data yesterday.",
+          goodNote: "Zo'r tushuntirish! Ketma-ketlik aniq va grammatik jihatdan to'g'ri. (+15 XP)",
+          badNote: "O'tgan zamondagi ketma-ket harakatlar Past Simple bilan ifodalanadi."
+        }
+      ],
+      grammar: [
+        {
+          title: "Grammatika konstruktori (Conditional Type 2)",
+          tokens: "[ more / read / would / books / they / if ]",
+          answer: "if they read more books they would",
+          placeholder: "Gapni yozing..."
+        },
+        {
+          title: "Grammatika konstruktori (Present Perfect)",
+          tokens: "[ finished / has / homework / she / her ]",
+          answer: "she has finished her homework",
+          placeholder: "Gapni yozing..."
+        },
+        {
+          title: "Grammatika konstruktori (Future Plan)",
+          tokens: "[ going / are / to / we / win ]",
+          answer: "we are going to win",
+          placeholder: "Gapni yozing..."
+        }
+      ],
+      fun: [
+        {
+          prompt: "Ingliz tilida <strong>\"bookworm\"</strong> — \"kitob qurti\" (ko'p o'qiydigan odam). \"Diqqat bilan eshitishga tayyor\" ma'nosidagi ibora qaysi?",
+          good: "\"I'm all ears!\" (Diqqat bilan eshitaman)",
+          bad: "\"I'm cold turkey!\"",
+          goodNote: "To'g'ri! \"All ears\" — diqqat bilan eshitishga tayyor. (+15 XP)",
+          badNote: "To'g'ri javob: \"I'm all ears!\""
+        },
+        {
+          prompt: "<strong>\"Piece of cake\"</strong> iborasi ingliz tilida nimani anglatadi?",
+          good: "Juda oson ish / muammosiz vazifa",
+          bad: "Shirinlik pishirish retsepti",
+          goodNote: "Barakalla! \"Piece of cake\" — juda oson degan ma'noni bildiradi. (+15 XP)",
+          badNote: "To'g'ri javob: \"Juda oson ish / muammosiz vazifa\"."
+        },
+        {
+          prompt: "<strong>\"Hit the books\"</strong> iborasi qanday ma'noni bildiradi?",
+          good: "Darsga / o'qishga jiddiy kirishish",
+          bad: "Kitobni urib qo'yish",
+          goodNote: "Ajoyib! \"Hit the books\" — faol o'qish va tayyorlanish demakdir. (+15 XP)",
+          badNote: "To'g'ri javob: \"Darsga / o'qishga jiddiy kirishish\"."
+        }
+      ]
+    };
+
+    const labSession = {
+      index: 0,
+      correctCount: 0,
+      answeredCount: 0,
+      finished: false
+    };
+
     function setLabTab(tabName) {
       state.labTab = tabName;
+      labSession.index = 0;
+      labSession.correctCount = 0;
+      labSession.answeredCount = 0;
+      labSession.finished = false;
       ["vocab", "dialogue", "grammar", "fun"].forEach(t => {
         document.getElementById(`labTab-${t}`).className =
           t === tabName
-            ? "min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-purple-700 text-white shadow-sm"
-            : "min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700";
+            ? "min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-purple-700 text-white shadow-sm cursor-pointer"
+            : "min-h-[42px] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 cursor-pointer";
       });
       savePlatformState();
       renderLanguageLabContent();
     }
 
+    function stepLabQuestion(delta) {
+      const items = LAB_BANK[state.labTab] || LAB_BANK.vocab;
+      labSession.finished = false;
+      const nextIdx = labSession.index + delta;
+      if (nextIdx < 0) {
+        labSession.index = items.length - 1;
+      } else if (nextIdx >= items.length) {
+        labSession.index = 0;
+      } else {
+        labSession.index = nextIdx;
+      }
+      renderLanguageLabContent();
+    }
+
+    function finishLabSession() {
+      labSession.finished = true;
+      renderLanguageLabContent();
+    }
+
+    function restartLabSession() {
+      labSession.index = 0;
+      labSession.correctCount = 0;
+      labSession.answeredCount = 0;
+      labSession.finished = false;
+      renderLanguageLabContent();
+    }
+
+    function renderLabNavFooter(totalItems) {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="stepLabQuestion(-1)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800 cursor-pointer">
+              ← Ortga
+            </button>
+            <button type="button" onclick="stepLabQuestion(1)" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold cursor-pointer">
+              Keyingi savol →
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-slate-500">Savol ${labSession.index + 1} / ${totalItems}</span>
+            <button type="button" onclick="finishLabSession()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+              Yakunlash
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderLanguageLabContent() {
       const box = document.getElementById("langLabWorkspace");
+      const items = LAB_BANK[state.labTab] || LAB_BANK.vocab;
+
+      if (labSession.finished) {
+        box.innerHTML = `
+          <div class="p-4 rounded-2xl bg-white border border-emerald-200 space-y-3">
+            <div class="text-sm font-black text-slate-900">Laboratoriya mashg'uloti yakunlandi!</div>
+            <div class="text-xs text-slate-700">
+              Urinishlar soni: <strong>${labSession.answeredCount}</strong> ta · To'g'ri javoblar: <strong>${labSession.correctCount}</strong> ta · Joriy XP: <strong>${state.xp} XP</strong>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="restartLabSession()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold cursor-pointer">
+                Qayta boshlash
+              </button>
+              <button type="button" onclick="stepLabQuestion(1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold cursor-pointer">
+                ← Savollarga qaytish
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const cur = items[labSession.index % items.length];
 
       if (state.labTab === "vocab") {
-        const items = [
-          { word: "Perseverance", hint: "Qiyinchilikka qaramay maqsad sari intilish (matonat)", ans: "matonat" },
-          { word: "Breakthrough", hint: "Fan yoki texnikada katta yangilik / yutuq", ans: "yutuq" },
-          { word: "Reliable", hint: "Ishonchli, so'zida turadigan", ans: "ishonchli" }
-        ];
-        const cur = pickOne(items);
         box.innerHTML = `
-          <div class="text-xs font-extrabold text-purple-900">Lug'at sprinti: "${cur.word}"</div>
+          <div class="text-xs font-extrabold text-purple-900">Lug'at sprinti (${labSession.index + 1}/${items.length}): "${cur.word}"</div>
           <p class="text-xs text-slate-600">Izoh: ${cur.hint}</p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="labAnswerInput" type="text" placeholder="O'zbekcha ma'nosini yozing..." class="flex-1 p-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
-            <button type="button" onclick="verifyLabText('${cur.ans}')" class="px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold">Tekshirish</button>
-            <button type="button" onclick="renderLanguageLabContent()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold">Yangi so'z</button>
+            <button type="button" onclick="verifyLabText('${cur.ans}')" class="px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold cursor-pointer">Tekshirish</button>
           </div>
           <div id="labStatusMsg" class="text-xs font-bold"></div>
+          ${renderLabNavFooter(items.length)}
         `;
       } else if (state.labTab === "dialogue") {
         box.innerHTML = `
-          <div class="text-xs font-extrabold text-purple-900">Muloqot savol-javob mashqi</div>
-          <p class="text-xs text-slate-700"><strong>Partner:</strong> "How have you prepared for the Karmana English Olympiad?"</p>
+          <div class="text-xs font-extrabold text-purple-900">Muloqot savol-javob mashqi (${labSession.index + 1}/${items.length})</div>
+          <p class="text-xs text-slate-700"><strong>Partner:</strong> "${cur.partner}"</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" onclick="verifyLabChoice(true, 'Ajoyib javob! Present Perfect Continuous tajribani tabiiy ifodalaydi. (+15 XP)')" class="p-2.5 rounded-xl bg-white hover:bg-purple-50 border border-slate-300 text-left text-xs font-semibold">
-              "I've been practicing reading and speaking every evening."
+            <button type="button" onclick="verifyLabChoice(true, '${cur.goodNote.replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-white hover:bg-purple-50 border border-slate-300 text-left text-xs font-semibold cursor-pointer">
+              "${cur.good}"
             </button>
-            <button type="button" onclick="verifyLabChoice(false, 'Present Perfect Continuous: I have been practicing... shaklida ishlatiladi.')" class="p-2.5 rounded-xl bg-white hover:bg-purple-50 border border-slate-300 text-left text-xs font-semibold">
-              "I am practicing yesterday evening for two hours."
+            <button type="button" onclick="verifyLabChoice(false, '${cur.badNote.replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-white hover:bg-purple-50 border border-slate-300 text-left text-xs font-semibold cursor-pointer">
+              "${cur.bad}"
             </button>
           </div>
           <div id="labStatusMsg" class="text-xs font-bold"></div>
+          ${renderLabNavFooter(items.length)}
         `;
       } else if (state.labTab === "grammar") {
         box.innerHTML = `
-          <div class="text-xs font-extrabold text-purple-900">Grammatika konstruktori (Conditional Type 2)</div>
-          <p class="text-xs text-slate-700">So'zlarni to'g'ri tartibga keltiring: <code>[ more / read / would / books / they / if ]</code></p>
+          <div class="text-xs font-extrabold text-purple-900">${cur.title} (${labSession.index + 1}/${items.length})</div>
+          <p class="text-xs text-slate-700">So'zlarni to'g'ri tartibga keltiring: <code>${cur.tokens}</code></p>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="labAnswerInput" type="text" placeholder="Gapni yozing..." class="flex-1 p-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
-            <button type="button" onclick="verifyLabText('if they read more books they would')" class="px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold">Tekshirish</button>
+            <input id="labAnswerInput" type="text" placeholder="${cur.placeholder}" class="flex-1 p-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
+            <button type="button" onclick="verifyLabText('${cur.answer}')" class="px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold cursor-pointer">Tekshirish</button>
           </div>
           <div id="labStatusMsg" class="text-xs font-bold"></div>
+          ${renderLabNavFooter(items.length)}
         `;
       } else {
         box.innerHTML = `
-          <div class="text-xs font-extrabold text-purple-900">Anti-zerikish mini-o'yini: Tezkor fakt & til tezlatgichi</div>
-          <p class="text-xs text-slate-700">
-            Ingliz tilida <strong>"bookworm"</strong> — "kitob qurti" (ko'p o'qiydigan odam). O'zbek tilidagi "diqqat bilan eshitishga tayyor" ma'nosidagi inglizcha ibora qaysi?
-          </p>
+          <div class="text-xs font-extrabold text-purple-900">Anti-zerikish mini-o'yini (${labSession.index + 1}/${items.length})</div>
+          <p class="text-xs text-slate-700">${cur.prompt}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" onclick="verifyLabChoice(true, 'To\'g\'ri! \"All ears\" — diqqat bilan eshitishga tayyor. (+15 XP)')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-left text-xs font-semibold">
-              "I'm all ears!" (Diqqat bilan eshitaman)
+            <button type="button" onclick="verifyLabChoice(true, '${cur.goodNote.replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-300 text-left text-xs font-semibold cursor-pointer">
+              ${cur.good}
             </button>
-            <button type="button" onclick="verifyLabChoice(false, 'To\'g\'ri javob: \"I\'m all ears!\"')" class="p-2.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 text-left text-xs font-semibold">
-              "I'm cold turkey!"
+            <button type="button" onclick="verifyLabChoice(false, '${cur.badNote.replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-white hover:bg-rose-50 border border-slate-300 text-left text-xs font-semibold cursor-pointer">
+              ${cur.bad}
             </button>
           </div>
           <div id="labStatusMsg" class="text-xs font-bold"></div>
+          ${renderLabNavFooter(items.length)}
         `;
       }
     }
@@ -2937,7 +2786,9 @@
     function verifyLabText(expected) {
       const val = (document.getElementById("labAnswerInput").value || "").trim().toLowerCase().replace(/[.!?]/g, "");
       const msg = document.getElementById("labStatusMsg");
+      labSession.answeredCount++;
       if (val && expected.toLowerCase().includes(val)) {
+        labSession.correctCount++;
         state.xp += 15;
         updateZuhraHeader();
         savePlatformState();
@@ -2951,7 +2802,9 @@
 
     function verifyLabChoice(isOk, feedback) {
       const msg = document.getElementById("labStatusMsg");
+      labSession.answeredCount++;
       if (isOk) {
+        labSession.correctCount++;
         state.xp += 15;
         updateZuhraHeader();
         savePlatformState();

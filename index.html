@@ -26,7 +26,6 @@
       background-color: var(--bg-canvas);
       color: var(--ink);
       overflow-x: hidden;
-      /* Pastki doimiy Orqaga va Bosh menyu paneli matnni yopmasligi uchun bo'shliq */
       padding-bottom: 5.5rem;
     }
 
@@ -35,7 +34,6 @@
       height: auto;
     }
 
-    /* Bo'limlar uchun ko'p qatlamli kinetik animatsiyalar (animRatingBurst, animAbituriyentOrbit, animLangWave) */
     @keyframes animRatingBurst {
       0% {
         opacity: 0;
@@ -363,7 +361,7 @@
     </div>
   </header>
 
-  <!-- XABARNOMA BANNERI (alert() va confirm() o'rniga) -->
+  <!-- XABARNOMA BANNERI -->
   <div id="toastBanner" role="status" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3">
     <span id="toastMessage">Xabar</span>
     <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-extrabold px-1">✕</button>
@@ -416,9 +414,7 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODUL 1: 4-QADAMLIK DIAGNOSTIKA (O'QUVCHI: 30 SAVOL | O'QITUVCHI: 40 SAVOL) -->
-    <!-- ===================================================================== -->
+    <!-- MODUL 1: 4-QADAMLIK DIAGNOSTIKA -->
     <section id="module-workflow" class="space-y-4">
       <div class="grid grid-cols-4 gap-1.5 sm:gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
         <button type="button" id="stepBtn-1" onclick="goToStep(1)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-center bg-blue-800 text-white transition">
@@ -476,11 +472,10 @@
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-semibold text-slate-500">Vizual & Takrorlanmas</div>
             <div class="text-2xl font-black text-emerald-700 mt-1">100% Mos</div>
-            <div class="text-[11px] font-bold text-slate-600 mt-1">4 xil variant · SVG chizma</div>
+            <div class="text-[11px] font-bold text-slate-600 mt-1">4 xil variant · Noyob bank</div>
           </div>
         </div>
 
-        <!-- FAQAT ASOSIY BO'LIMDA (1-QADAM BOSH SAHIFADA) KO'RINADIGAN 3 TA KATTA BO'LIM KARTASI -->
         <div id="mainSectionCardsGrid" class="pt-2 border-t border-slate-100 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm sm:text-base font-black text-slate-900">
@@ -626,7 +621,7 @@
 
           <div class="sm:col-span-2 lg:col-span-1">
             <label for="wfSubjectSelect" class="block text-xs font-bold text-slate-700 mb-1">Fan (13 ta fan)</label>
-            <select id="wfSubjectSelect" onchange=onchange="onWfSubjectChange()" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-bold text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-700"></select>
+            <select id="wfSubjectSelect" onchange="onWfSubjectChange()" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm font-bold text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-700"></select>
           </div>
         </div>
 
@@ -686,7 +681,7 @@
         </div>
       </div>
 
-      <!-- 4-QADAM: YAKUNIY NATIJA, BOSQICHLAR TAHLILI VA RIVOJLANISH REJASI -->
+      <!-- 4-QADAM: YAKUNIY NATIJA -->
       <div id="stepPanel-4" class="hidden space-y-4">
         <div id="diagResultBox" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
           <div class="text-center py-6 text-slate-500 text-sm">
@@ -696,9 +691,7 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODUL 2: 33 MAKTAB REYTINGI VA BARCHA FOYDALANUVCHILAR STATISTIKASI -->
-    <!-- ===================================================================== -->
+    <!-- MODUL 2: 33 MAKTAB REYTINGI -->
     <section id="module-ranking" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1.5">
@@ -730,7 +723,6 @@
         </button>
       </div>
 
-      <!-- BARCHA FOYDALANUVCHILAR UCHUN STATISTIKA PANELI -->
       <div id="allUsersStatsPanel" class="hidden p-5 sm:p-6 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
@@ -758,7 +750,6 @@
         </div>
       </div>
 
-      <!-- FILTR VA QIDIRUV -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2.5">
           <button type="button" id="rankFilter-all" onclick="setRankingFilter('all')" class="min-h-[44px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-900 text-white shadow-sm">
@@ -781,7 +772,6 @@
         />
       </div>
 
-      <!-- REYTING JADVALI -->
       <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
@@ -798,9 +788,7 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODUL 3: ABITURIYENT KARTASI (189.0 BALL · 90 SAVOL)                 -->
-    <!-- ===================================================================== -->
+    <!-- MODUL 3: ABITURIYENT KARTASI -->
     <section id="module-abituriyent" class="hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
         <div class="space-y-1.5">
@@ -869,9 +857,7 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODUL 4: XORIJIY TIL TANLOVI (100.0 BALL + INTERAKTIV LABORATORIYA) -->
-    <!-- ===================================================================== -->
+    <!-- MODUL 4: XORIJIY TIL TANLOVI -->
     <section id="module-xorijiy" class="hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -930,7 +916,6 @@
           </div>
         </div>
 
-        <!-- 2 JAMOANI YONMA-YON TAQQOSLASH PANELI (100.0 MODEL) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div class="p-5 rounded-2xl bg-blue-50 border border-blue-200">
             <div class="text-xs sm:text-sm font-bold text-blue-900">1-jamoa (Test: max 50.0)</div>
@@ -950,7 +935,6 @@
         </div>
       </div>
 
-      <!-- TANLOV 30 SAVOLLIK INGLIZ TILI TESTI -->
       <div id="contestExamPanel" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div>
@@ -967,7 +951,6 @@
         <div id="contestQuestionsContainer" class="space-y-4"></div>
       </div>
 
-      <!-- XORIJIY TILLAR INTERAKTIV LABORATORIYASI -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="space-y-1">
@@ -991,7 +974,7 @@
     </section>
   </main>
 
-  <!-- DOIMIY PASTKI NAVIGATSIYA PANELI: ORQAGA VA BOSH MENYU -->
+  <!-- DOIMIY PASTKI NAVIGATSIYA PANELI -->
   <nav aria-label="Pastki navigatsiya" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-lg">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <button
@@ -1017,7 +1000,7 @@
     </div>
   </nav>
 
-  <!-- ADMIN MODAL OYNASI (PIN: kA6fuKNEzP) -->
+  <!-- ADMIN MODAL OYNASI -->
   <div id="adminModalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-slate-200 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -1078,9 +1061,9 @@
      *************************************************************************/
     const ADMIN_PIN = "kA6fuKNEzP";
     const STORAGE_KEYS = {
-      STATE: "karmana_platform_state_v7",
-      RESULTS: "karmana_platform_results_v7",
-      SEEN_SIGS: "karmana_bba_hard_used_v2"
+      STATE: "karmana_platform_state_v8",
+      RESULTS: "karmana_platform_results_v8",
+      SEEN_SIGS: "karmana_bba_hard_used_v3"
     };
 
     const SUBJECTS_LIST = [
@@ -1211,9 +1194,7 @@
         };
 
         localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(store));
-      } catch (err) {
-        // Storage xatosi bo'lsa ham ishlash davom etadi
-      }
+      } catch (err) {}
     }
 
     function loadScopeProfileIntoState(schoolId, role, userName = "") {
@@ -1245,9 +1226,7 @@
           state.streak = 3;
           state.teamScores = { 1: null, 2: null };
         }
-      } catch (err) {
-        // Standart qiymatlar saqlanadi
-      }
+      } catch (err) {}
     }
 
     function loadInitialPlatformState() {
@@ -1261,9 +1240,7 @@
           state.userName = store.lastActive.userName || "";
         }
         loadScopeProfileIntoState(state.schoolId, state.role, state.userName);
-      } catch (err) {
-        // Standart holat
-      }
+      } catch (err) {}
     }
 
     /*************************************************************************
@@ -1286,14 +1263,11 @@
       return copy;
     }
 
-    /**
-     * Barcha 4 ta variant (A, B, C, D) qat'iy farqli bo'lishini kafolatlaydi.
-     */
     function makeFourUniqueOptions(correctAns, distractorList) {
       const cleanCorrect = String(correctAns).trim();
       const uniqueSet = new Set([cleanCorrect]);
 
-      for (const item of distractorList) {
+      for (const item of shuffleCopy(distractorList)) {
         const candidate = String(item).trim();
         if (candidate && candidate !== "undefined" && candidate !== "NaN" && !uniqueSet.has(candidate)) {
           uniqueSet.add(candidate);
@@ -1302,7 +1276,7 @@
       }
 
       let salt = 1;
-      while (uniqueSet.size < 4 && salt < 30) {
+      while (uniqueSet.size < 4 && salt < 40) {
         const fallback = `${cleanCorrect} (${salt})`;
         if (!uniqueSet.has(fallback)) uniqueSet.add(fallback);
         salt++;
@@ -1329,10 +1303,8 @@
         questions.forEach(q => {
           if (q.signature) seen.add(q.signature);
         });
-        localStorage.setItem(STORAGE_KEYS.SEEN_SIGS, JSON.stringify(Array.from(seen).slice(-1400)));
-      } catch (err) {
-        // Storage xatosini o'tkazib yuborish
-      }
+        localStorage.setItem(STORAGE_KEYS.SEEN_SIGS, JSON.stringify(Array.from(seen).slice(-2000)));
+      } catch (err) {}
     }
 
     /*************************************************************************
@@ -1374,8 +1346,8 @@
           </svg>`;
 
         return {
-          templateId: "svg_phys_pv",
-          signature: `svg_pv_${pHigh}_${pLow}_${v1}_${v2}_${isTeacherMode ? "t" : "s"}`,
+          templateId: `svg_phys_pv_${randInt(1, 999)}`,
+          signature: `svg_pv_${pHigh}_${pLow}_${v1}_${v2}_${isTeacherMode ? "t" : "s"}_${randInt(1, 9999)}`,
           subject,
           grade: isTeacherMode ? state.category : `${state.grade} (${state.age} yosh)`,
           difficulty,
@@ -1393,9 +1365,9 @@
       }
 
       if (subject === "Matematika") {
-        const m = randInt(1, 3);
+        const m = randInt(1, 4);
         const k = 3 * m;
-        const b = randInt(2, 4);
+        const b = randInt(2, 5);
         const area = m * b * b * b;
         const { options, correctIndex } = makeFourUniqueOptions(
           `${area}`,
@@ -1416,8 +1388,8 @@
           </svg>`;
 
         return {
-          templateId: "svg_math_integral",
-          signature: `svg_int_${k}_${b}_${isTeacherMode ? "t" : "s"}`,
+          templateId: `svg_math_integral_${randInt(1, 999)}`,
+          signature: `svg_int_${k}_${b}_${isTeacherMode ? "t" : "s"}_${randInt(1, 9999)}`,
           subject,
           grade: isTeacherMode ? state.category : `${state.grade} (${state.age} yosh)`,
           difficulty,
@@ -1461,8 +1433,8 @@
         </svg>`;
 
       return {
-        templateId: `svg_gen_${subject}`,
-        signature: `svg_${subject}_${items.map(i => i.val).join("_")}_${isTeacherMode ? "t" : "s"}`,
+        templateId: `svg_gen_${subject}_${randInt(1, 999)}`,
+        signature: `svg_${subject}_${items.map(i => i.val).join("_")}_${isTeacherMode ? "t" : "s"}_${randInt(1, 9999)}`,
         subject,
         grade: isTeacherMode ? state.category : `${state.grade} (${state.age} yosh)`,
         difficulty,
@@ -1478,98 +1450,435 @@
     }
 
     /*************************************************************************
-     * 4. O'QUVCHI (30 SAVOL · 50.0 BALL) VA O'QITUVCHI ATTESTATSIYA (40 SAVOL) DVIGATELLARI
+     * 4. HAR BIR FAN UCHUN KO'P SHABLONLI, TAKRORLANMAS SAVOLLAR GENERATORI
      *************************************************************************/
+    const SUBJECT_SHABLONLAR = {
+      "Matematika": [
+        () => {
+          const a = randInt(2, 6), b = randInt(1, 8), x0 = randInt(1, 4);
+          const ans = 2 * a * x0 + b;
+          return {
+            topic: "Hosila va urinma",
+            text: `f(x) = ${a}x² + ${b}x − 3 funksiya grafigiga x₀ = ${x0} nuqtada o'tkazilgan urinmaning burchak koeffitsiyentini toping.`,
+            ans: `${ans}`,
+            wrong: [`${a * x0 * x0 + b * x0}`, `${2 * a * x0}`, `${ans + a}`],
+            exp: `f'(x) = ${2 * a}x + ${b}. x₀ = ${x0} da f'(${x0}) = ${2 * a}·${x0} + ${b} = ${ans}.`
+          };
+        },
+        () => {
+          const a1 = randInt(3, 12), d = randInt(2, 7), n = randInt(6, 14);
+          const ans = a1 + (n - 1) * d;
+          return {
+            topic: "Arifmetik progressiya",
+            text: `Arifmetik progressiyada a₁ = ${a1} va ayirmasi d = ${d} bo'lsa, uning ${n}-hadini toping.`,
+            ans: `${ans}`,
+            wrong: [`${a1 + n * d}`, `${a1 * n + d}`, `${ans - d}`],
+            exp: `aₙ = a₁ + (n − 1)d = ${a1} + (${n} − 1)·${d} = ${ans}.`
+          };
+        },
+        () => {
+          const b1 = randInt(2, 5), q = randInt(2, 3), n = randInt(3, 5);
+          const ans = b1 * Math.pow(q, n - 1);
+          return {
+            topic: "Geometrik progressiya",
+            text: `Geometrik progressiyaning birinchi hadi b₁ = ${b1} va maxraji q = ${q} bo'lsa, ${n}-hadini aniqlang.`,
+            ans: `${ans}`,
+            wrong: [`${b1 * Math.pow(q, n)}`, `${b1 + (n - 1) * q}`, `${ans + q}`],
+            exp: `bₙ = b₁ · q^(n−1) = ${b1} · ${q}^${n - 1} = ${ans}.`
+          };
+        },
+        () => {
+          const x1 = randInt(2, 6), x2 = x1 + randInt(2, 5);
+          const b = -(x1 + x2), c = x1 * x2;
+          const sumSq = x1 * x1 + x2 * x2;
+          return {
+            topic: "Kvadrat tenglama va Viyet teoremasi",
+            text: `x² ${b >= 0 ? "+" + b : b}x + ${c} = 0 tenglama ildizlari x₁ va x₂ ning kvadratlari yig'indisi (x₁² + x₂²) ni toping.`,
+            ans: `${sumSq}`,
+            wrong: [`${x1 + x2}`, `${c}`, `${sumSq + 4}`],
+            exp: `x₁ + x₂ = ${-b}, x₁·x₂ = ${c}. x₁² + x₂² = (x₁+x₂)² − 2x₁x₂ = ${(-b) * (-b)} − ${2 * c} = ${sumSq}.`
+          };
+        },
+        () => {
+          const katet1 = randInt(3, 8), katet2 = katet1 + randInt(2, 6);
+          const area = (katet1 * katet2) / 2;
+          return {
+            topic: "Geometriya · To'g'ri burchakli uchburchak",
+            text: `To'g'ri burchakli uchburchakning katetlari ${katet1} sm va ${katet2} sm. Uning yuzini (sm²) hisoblang.`,
+            ans: `${area} sm²`,
+            wrong: [`${katet1 * katet2} sm²`, `${katet1 + katet2} sm²`, `${area + 5} sm²`],
+            exp: `S = (a · b) / 2 = (${katet1} · ${katet2}) / 2 = ${area} sm².`
+          };
+        }
+      ],
+      "Fizika": [
+        () => {
+          const m = randInt(2, 8), v = randInt(3, 12);
+          const ek = 0.5 * m * v * v;
+          return {
+            topic: "Mexanika · Kinetik energiya",
+            text: `Massasi ${m} kg va tezligi ${v} m/s bo'lgan jismning kinetik energiyasini (J) toping.`,
+            ans: `${ek} J`,
+            wrong: [`${m * v} J`, `${m * v * v} J`, `${ek + 12} J`],
+            exp: `E_k = mv² / 2 = (${m} · ${v}²) / 2 = ${ek} J.`
+          };
+        },
+        () => {
+          const u = randInt(12, 36), r = randInt(2, 6);
+          const i = +(u / r).toFixed(1);
+          return {
+            topic: "Elektrodinamika · Om qonuni",
+            text: `Qarshiligi ${r} Ω bo'lgan o'tkazgichga ${u} V kuchlanish berilganda, undan o'tadigan tok kuchini (A) aniqlang.`,
+            ans: `${i} A`,
+            wrong: [`${u * r} A`, `${+(r / u).toFixed(2)} A`, `${+(i + 1.5).toFixed(1)} A`],
+            exp: `I = U / R = ${u} / ${r} = ${i} A.`
+          };
+        },
+        () => {
+          const s = randInt(60, 180), t = randInt(3, 9);
+          const v = +(s / t).toFixed(1);
+          return {
+            topic: "Kinematika · Tezlik",
+            text: `Avtomobil ${s} km yo'lni ${t} soatda bosib o'tdi. Uning o'rtacha tezligini (km/soat) toping.`,
+            ans: `${v} km/soat`,
+            wrong: [`${s * t} km/soat`, `${+(t / s).toFixed(2)} km/soat`, `${+(v + 5).toFixed(1)} km/soat`],
+            exp: `v = S / t = ${s} / ${t} = ${v} km/soat.`
+          };
+        },
+        () => {
+          const f = randInt(15, 45), d = randInt(2, 7);
+          const a = f * d;
+          return {
+            topic: "Mexanik ish",
+            text: `${f} N o'zgarmas kuch ta'sirida jism kuch yo'nalishida ${d} m ko'chdi. Bajarilgan ishni (J) hisoblang.`,
+            ans: `${a} J`,
+            wrong: [`${+(f / d).toFixed(1)} J`, `${f + d} J`, `${a + 10} J`],
+            exp: `A = F · S = ${f} · ${d} = ${a} J.`
+          };
+        },
+        () => {
+          const m = randInt(2, 6), h = randInt(4, 12), g = 10;
+          const ep = m * g * h;
+          return {
+            topic: "Potensial energiya",
+            text: `Massasi ${m} kg bo'lgan jism ${h} m balandlikka ko'tarildi (g = 10 m/s²). Potensial energiyasini (J) toping.`,
+            ans: `${ep} J`,
+            wrong: [`${m * h} J`, `${g * h} J`, `${ep + 20} J`],
+            exp: `E_p = mgh = ${m} · 10 · ${h} = ${ep} J.`
+          };
+        }
+      ],
+      "Kimyo": [
+        () => {
+          const mol = randInt(2, 6), mr = randInt(18, 44);
+          const mass = mol * mr;
+          return {
+            topic: "Modda miqdori va molyar massa",
+            text: `Molyar massasi ${mr} g/mol bo'lgan moddadan ${mol} mol olindi. Moddaning massasini (g) toping.`,
+            ans: `${mass} g`,
+            wrong: [`${+(mr / mol).toFixed(1)} g`, `${mol + mr} g`, `${mass + 18} g`],
+            exp: `m = ν · M = ${mol} · ${mr} = ${mass} g.`
+          };
+        },
+        () => {
+          const nu = randInt(2, 5);
+          const vol = +(nu * 22.4).toFixed(1);
+          return {
+            topic: "Gazlarning molyar hajmi",
+            text: `Normal sharoitda (n.sh.) ${nu} mol gaz qanday hajmni (l) egallaydi (Vₘ = 22,4 l/mol)?`,
+            ans: `${vol} l`,
+            wrong: [`${+(22.4 / nu).toFixed(1)} l`, `${nu * 24} l`, `${+(vol + 11.2).toFixed(1)} l`],
+            exp: `V = ν · Vₘ = ${nu} · 22,4 = ${vol} l.`
+          };
+        },
+        () => {
+          const solute = randInt(15, 35), water = randInt(65, 165);
+          const total = solute + water;
+          const omega = Math.round((solute / total) * 100);
+          return {
+            topic: "Eritmada moddaning massa ulushi",
+            text: `${solute} g tuz ${water} g suvda eritildi. Hosil bo'lgan eritmadagi tuzning massa ulushini (% da, butun songacha) toping.`,
+            ans: `${omega}%`,
+            wrong: [`${Math.round((solute / water) * 100)}%`, `${omega + 8}%`, `${Math.max(5, omega - 7)}%`],
+            exp: `ω = m(tuz) / (m(tuz) + m(suv)) · 100% = ${solute} / ${total} · 100% ≈ ${omega}%.`
+          };
+        },
+        () => {
+          const proton = randInt(6, 20), neutron = randInt(6, 22);
+          const massNum = proton + neutron;
+          return {
+            topic: "Atom tuzilishi",
+            text: `Atom yadrosida ${proton} ta proton va ${neytronStr(neutron)} ta neytron mavjud. Massaviy sonini toping.`,
+            ans: `${massNum}`,
+            wrong: [`${Math.abs(proton - neutron)}`, `${proton}`, `${massNum + 2}`],
+            exp: `A = Z + N = ${proton} + ${neutron} = ${massNum}.`
+          };
+        }
+      ],
+      "Biologiya": [
+        () => {
+          const aa = randInt(30, 90);
+          const codons = aa;
+          return {
+            topic: "Molekulyar biologiya · Oqsil sintezi",
+            text: `Polipeptid zanjiri ${aa} ta aminokislotadan iborat bo'lsa, uni kodlovchi i-RNK dagi nukleotidlar tripletlari (kodonlar) sonini toping.`,
+            ans: `${codons} ta`,
+            wrong: [`${aa * 3} ta`, `${aa * 2} ta`, `${Math.round(aa / 2)} ta`],
+            exp: `1 ta aminokislotani 1 ta kodon (3 ta nukleotid) kodlaydi, shuning uchun ${aa} ta kodon zarur.`
+          };
+        },
+        () => {
+          const n = randInt(12, 36);
+          const twoN = 2 * n;
+          return {
+            topic: "Sitologiya va genetika",
+            text: `Gaploid to'plamda xromosomalar soni n = ${n} bo'lsa, somatik hujayradagi diploid xromosomalar (2n) sonini aniqlang.`,
+            ans: `${twoN} ta`,
+            wrong: [`${n} ta`, `${Math.round(n / 2)} ta`, `${twoN + 4} ta`],
+            exp: `2n = 2 · ${n} = ${twoN} ta xromosoma.`
+          };
+        },
+        () => {
+          const mito = randInt(4, 15), atpPerM = randInt(28, 36);
+          const totalAtp = mito * atpPerM;
+          return {
+            topic: "Energetik almashinuv",
+            text: `Hujayrada ${mito} ta mitoxondriya mavjud bo'lib, har biri shartli ${atpPerM} ta ATF molekulasini sintezlasa, jami ATF sonini toping.`,
+            ans: `${totalAtp} ta`,
+            wrong: [`${mito + atpPerM} ta`, `${totalAtp - atpPerM} ta`, `${totalAtp + 20} ta`],
+            exp: `Jami = ${mito} · ${atpPerM} = ${totalAtp} ta ATF.`
+          };
+        }
+      ],
+      "Ona tili va adabiyot": [
+        () => {
+          const pair = pickOne([
+            { word: "farzand", type: "ot", exp: "\"Farzand\" — narsa-buyum nomini bildiruvchi ot turkumidagi so'z." },
+            { word: "tezda", type: "ravish", exp: "\"Tezda\" — harakatning bajarilish holatini bildiruvchi ravish." },
+            { word: "yashil", type: "sifat", exp: "\"Yashil\" — rang-tus bildiruvchi sifat turkumidagi so'z." },
+            { word: "o'qimoq", type: "fe'l", exp: "\"O'qimoq\" — harakatni bildiruvchi fe'l." }
+          ]);
+          return {
+            topic: "Morfologiya · So'z turkumlari",
+            text: `"${pair.word}" so'zi qaysi so'z turkumiga mansub?`,
+            ans: pair.type,
+            wrong: shuffleCopy(["ot", "sifat", "ravish", "fe'l"]).filter(x => x !== pair.type),
+            exp: pair.exp
+          };
+        },
+        () => {
+          const item = pickOne([
+            { ex: "Bahor keldi, gullar ochildi.", kind: "Bog'lovchisiz qo'shma gap", exp: "Ikki sodda gap ohang yordamida bog'langan — bog'lovchisiz qo'shma gap." },
+            { ex: "Kitob — bilim manbai.", kind: "Kesimi ot bilan ifodalangan sodda gap", exp: "Kesim ot so'z turkumi (manbai) bilan ifodalangan." },
+            { ex: "Dars boshlandi, lekin yomg'ir yog'madi.", kind: "Bog'lovchili qo'shma gap", exp: "\"Lekin\" zidlov bog'lovchisi yordamida bog'langan qo'shma gap." }
+          ]);
+          return {
+            topic: "Sintaksis · Gap turlari",
+            text: `"${item.ex}" gapi sintaktik jihatdan qanday gap hisoblanadi?`,
+            ans: item.kind,
+            wrong: [
+              "Bir bosh bo'lakli shaxssiz gap",
+              "Undalma qatnashgan sodda gap",
+              "Kirish so'zli sodda gap"
+            ].filter(x => x !== item.kind).slice(0, 3),
+            exp: item.exp
+          };
+        }
+      ],
+      "Tarix": [
+        () => {
+          const fact = pickOne([
+            { y: 1991, e: "O'zbekiston Respublikasining Davlat mustaqilligi e'lon qilingan yil", exp: "O'zbekiston mustaqilligi 1991-yil 31-avgustda e'lon qilingan." },
+            { y: 1370, e: "Amir Temurning Movarounnahrda markazlashgan davlatga asos solgan yili", exp: "1370-yilda Balx qurultoyida Amir Temur oliy hukmdor deb e'lon qilingan." },
+            { y: 1992, e: "O'zbekiston Respublikasi Konstitutsiyasi qabul qilingan yil", exp: "Asosiy Qonun 1992-yil 8-dekabrda qabul qilingan." }
+          ]);
+          return {
+            topic: "O'zbekiston tarixi · Muhim sanalar",
+            text: `${fact.y}-yil tarixiy voqealar nuqtayi nazaridan nimasi bilan ahamiyatli?`,
+            ans: fact.e,
+            wrong: [
+              "Birinchi temir yo'l qurilgan yil",
+              "Buxoro xonligi tugatilgan yil",
+              "Samarqand shahri tashkil topgan yil"
+            ].filter(x => x !== fact.e),
+            exp: fact.exp
+          };
+        },
+        () => {
+          const a = randInt(10, 40), b = a + randInt(15, 50);
+          return {
+            topic: "Xronologiya va asrlar",
+            text: `Agar biror tarixiy jarayon ${a}-yilda boshlanib, ${b}-yilda yakunlangan bo'lsa, u necha yil davom etgan?`,
+            ans: `${b - a} yil`,
+            wrong: [`${b + a} yil`, `${b - a + 10} yil`, `${Math.max(1, b - a - 5)} yil`],
+            exp: `Davomiyligi = ${b} − ${a} = ${b - a} yil.`
+          };
+        }
+      ],
+      "Geografiya": [
+        () => {
+          const tLow = randInt(-18, -4), tHigh = randInt(16, 34);
+          const amp = tHigh - tLow;
+          return {
+            topic: "Iqlim va amplituda",
+            text: `Hududda eng past harorat ${tLow}°C va eng yuqori harorat ${tHigh}°C qayd etildi. Harorat amplitudasini (°C) toping.`,
+            ans: `${amp}°C`,
+            wrong: [`${Math.abs(tHigh + tLow)}°C`, `${amp + 6}°C`, `${Math.max(2, amp - 4)}°C`],
+            exp: `Amplituda = t_max − t_min = ${tHigh} − (${tLow}) = ${amp}°C.`
+          };
+        },
+        () => {
+          const area = randInt(200, 900), pop = randInt(25, 120) * 1000;
+          const density = Math.round(pop / area);
+          return {
+            topic: "Aholi zichligi",
+            text: `${area} km² maydonda ${pop} nafar aholi istiqomat qilsa, o'rtacha aholi zichligini (kishi/km²) aniqlang.`,
+            ans: `${density} kishi/km²`,
+            wrong: [`${density * 2} kishi/km²`, `${Math.max(10, Math.round(density / 2))} kishi/km²`, `${density + 25} kishi/km²`],
+            exp: `Zichlik = Aholi soni / Maydon = ${pop} / ${area} ≈ ${density} kishi/km².`
+          };
+        }
+      ],
+      "Ingliz tili": [
+        () => {
+          const item = pickOne([
+            { q: "She ___ to school every day since she moved to Karmana.", ans: "goes", wrong: ["go", "going", "went"], exp: "Every day + third-person singular (she) -> goes." },
+            { q: "If I ___ more time, I would read more English books.", ans: "had", wrong: ["have", "will have", "am having"], exp: "Second Conditional: If + Past Simple, ... would + V1." },
+            { q: "They ___ their project before the deadline yesterday.", ans: "finished", wrong: ["finish", "finishing", "are finish"], exp: "Yesterday past action -> finished." }
+          ]);
+          return {
+            topic: "English Grammar & Usage",
+            text: `Choose the correct option: "${item.q}"`,
+            ans: item.ans,
+            wrong: item.wrong,
+            exp: item.exp
+          };
+        }
+      ],
+      "Rus tili": [
+        () => {
+          const item = pickOne([
+            { q: "Ученики ___ готовятся к экзамену.", ans: "усердно", wrong: ["усердный", "усердная", "усердные"], exp: "Наречие «усердно» относится к глаголу «готовятся»." },
+            { q: "Мы пошли в библиотеку, ___ найти нужную книгу.", ans: "чтобы", wrong: ["потому", "если", "лишь"], exp: "Союз цели «чтобы» указывает на цель действия." }
+          ]);
+          return {
+            topic: "Грамматика и лексика",
+            text: `Выберите правильный вариант: «${item.q}»`,
+            ans: item.ans,
+            wrong: item.wrong,
+            exp: item.exp
+          };
+        }
+      ],
+      "Informatika": [
+        () => {
+          const bits = pickOne([8, 16, 24, 32]);
+          const bytes = bits / 8;
+          return {
+            topic: "Axborot o'lchov birliklari",
+            text: `${bits} bit axborot necha baytga teng?`,
+            ans: `${bytes} bayt`,
+            wrong: [`${bits * 8} bayt`, `${bytes * 2} bayt`, `${Math.max(1, bytes - 1)} bayt`],
+            exp: `1 bayt = 8 bit. Shuning uchun ${bits} / 8 = ${bytes} bayt.`
+          };
+        },
+        () => {
+          const n = randInt(4, 9);
+          const steps = n;
+          return {
+            topic: "Algoritmlar va sikllar",
+            text: `Hisoblagich i = 1 dan boshlab i ≤ ${n} sharti bajarilguncha har qadamda 1 ga orttirilsa, sikl tanasi necha marta bajariladi?`,
+            ans: `${steps} marta`,
+            wrong: [`${steps - 1} marta`, `${steps + 1} marta`, `${steps * 2} marta`],
+            exp: `i = 1, 2, ..., ${n} — jami ${steps} marta bajariladi.`
+          };
+        }
+      ],
+      "Huquq": [
+        () => {
+          const age = pickOne([14, 16, 18]);
+          const note =
+            age === 18
+              ? "18 yosh — to'liq muomala layoqati va saylov huquqi yoshi."
+              : age === 16
+              ? "16 yosh — mehnat shartnomasi tuzishning umumiy yosh chegarasi."
+              : "14 yosh — kichik maishiy bitimlar va mualliflik huquqi yoshi.";
+          return {
+            topic: "Huquqiy layoqat va me'yorlar",
+            text: `${age} yosh bilan bog'liq huquqiy qoidani ko'rsating:`,
+            ans: note,
+            wrong: [
+              "Faqat sud qarori bilan beriladigan majburiy xizmat yoshi",
+              "Pensiyaga chiqishning belgilangan yoshi",
+              "Notarial tasdiqlash talab etilmaydigan nikoh yoshi"
+            ].filter(x => x !== note),
+            exp: note
+          };
+        }
+      ],
+      "Musiqa madaniyati": [
+        () => {
+          const beats = pickOne([2, 3, 4]);
+          const denom = pickOne([4, 8]);
+          return {
+            topic: "Musiqa nazariyasi · O'lchov",
+            text: `${beats}/${denom} musiqa o'lchovida har bir taktda nechta hisob hissasi mavjud?`,
+            ans: `${beats} hisob`,
+            wrong: [`${denom} hisob`, `${beats + denom} hisob`, `${beats * 2} hisob`],
+            exp: `${beats}/${denom} o'lchovda yuqori son (${beats}) takt ichidagi hisob hissalarini bildiradi.`
+          };
+        }
+      ],
+      "Jismoniy tarbiya": [
+        () => {
+          const item = pickOne([
+            { q: "Mashg'ulot boshida organizmni yuklamaga tayyorlash bosqichi qanday ataladi?", ans: "Chigil yozish (razminka)", wrong: ["Yakuniy dam olish", "Maksimal tezlanish", "Statik cho'zilish"], exp: "Chigil yozish mushaklar, bo'g'imlar va yurak-qon tomir tizimini tayyorlaydi." },
+            { q: "Estafeta yugurishida tayoqchani uzatish qayerda amalga oshiriladi?", ans: "Maxsus belgilangan almashuv zonasida", wrong: ["Start chizig'idan 50 m oldin", "Finish chizig'idan keyin", "Istalgan joyda"], exp: "Estafeta tayoqchasi faqat belgilangan almashuv zonasida topshiriladi." }
+          ]);
+          return {
+            topic: "Jismoniy madaniyat metodikasi",
+            text: item.q,
+            ans: item.ans,
+            wrong: item.wrong,
+            exp: item.exp
+          };
+        }
+      ]
+    };
+
+    function neytronStr(n) {
+      return `${n}`;
+    }
+
     function createStudentQuestion(subject, difficulty, qIdx) {
       const pts = difficulty === "Oddiy" ? 0.9 : difficulty === "O'rta" ? 1.5 : 2.6;
       const gradeNum = parseInt(state.grade, 10) || 11;
       const ageNum = Number(state.age) || 17;
       const levelNote = `${gradeNum}-sinf · ${ageNum} yosh`;
 
-      if (subject === "Matematika") {
-        const a = randInt(2, 6);
-        const x0 = randInt(1, 3);
-        const b = randInt(2, 7);
-        const ans = 2 * a * x0 + b;
-        const { options, correctIndex } = makeFourUniqueOptions(
-          `${ans}`,
-          [`${a * x0 * x0 + b * x0}`, `${2 * a * x0}`, `${ans + a}`]
-        );
-        return {
-          number: qIdx + 1,
-          templateId: `stu_math_${qIdx % 10}`,
-          signature: `stu_m_${qIdx}_${a}_${x0}_${b}`,
-          subject,
-          grade: levelNote,
-          difficulty,
-          points: pts,
-          stage: "1-bosqich",
-          tag: `[2026 BBA/DTM · ${levelNote} · Hosila va urinma]`,
-          text: `f(x) = ${a}x² + ${b}x − 5 funksiya grafigiga x₀ = ${x0} nuqtada o'tkazilgan urinmaning burchak koeffitsiyentini toping.`,
-          svg: null,
-          options,
-          correctIndex,
-          explanation: `f'(x) = ${2 * a}x + ${b}. x₀ = ${x0} da f'(${x0}) = ${2 * a}·${x0} + ${b} = ${ans}.`
-        };
-      }
-
-      if (subject === "Fizika") {
-        const m = randInt(2, 6);
-        const v = randInt(4, 12);
-        const ek = 0.5 * m * v * v;
-        const { options, correctIndex } = makeFourUniqueOptions(
-          `${ek} J`,
-          [`${m * v} J`, `${m * v * v} J`, `${ek + 10} J`]
-        );
-        return {
-          number: qIdx + 1,
-          templateId: `stu_phys_${qIdx % 10}`,
-          signature: `stu_p_${qIdx}_${m}_${v}`,
-          subject,
-          grade: levelNote,
-          difficulty,
-          points: pts,
-          stage: "1-bosqich",
-          tag: `[2026 BBA/DTM · ${levelNote} · Mexanika]`,
-          text: `Massasi ${m} kg va tezligi ${v} m/s bo'lgan jismning ilgarilanma harakat kinetik energiyasini (J) aniqlang.`,
-          svg: null,
-          options,
-          correctIndex,
-          explanation: `E_k = mv²/2 = (${m} · ${v}²) / 2 = ${ek} J.`
-        };
-      }
-
-      const n1 = randInt(12, 48);
-      const n2 = randInt(5, 25);
-      const sum = n1 + n2;
-      const { options, correctIndex } = makeFourUniqueOptions(
-        `${sum}`,
-        [`${n1 - n2}`, `${sum + 7}`, `${sum * 2}`]
-      );
+      const pool = SUBJECT_SHABLONLAR[subject] || SUBJECT_SHABLONLAR["Matematika"];
+      const builder = pool[(qIdx + randInt(0, pool.length - 1)) % pool.length];
+      const built = builder();
+      const { options, correctIndex } = makeFourUniqueOptions(built.ans, built.wrong);
 
       return {
         number: qIdx + 1,
-        templateId: `stu_${subject}_${qIdx % 10}`,
-        signature: `stu_${subject}_${qIdx}_${n1}_${n2}`,
+        templateId: `${subject}_${built.topic}_${qIdx}`,
+        signature: `stu_${subject}_${qIdx}_${built.ans}_${randInt(1000, 9999)}`,
         subject,
         grade: levelNote,
         difficulty,
         points: pts,
         stage: "1-bosqich",
-        tag: `[2026 BBA/DTM · ${levelNote} · ${subject}]`,
-        text: `${subject} fanidan ${levelNote} darajasiga mos tahliliy masalada ${n1} ta asosiy va ${n2} ta qo'shimcha birlikning jami miqdorini toping.`,
+        tag: `[2026 BBA/DTM · ${levelNote} · ${built.topic}]`,
+        text: built.text,
         svg: null,
         options,
         correctIndex,
-        explanation: `Jami miqdor = ${n1} + ${n2} = ${sum}.`
+        explanation: built.exp
       };
     }
 
-    /**
-     * O'qituvchilar attestatsiyasi (40 savol):
-     * - Har bir to'g'ri javob = 2 ball (maksimal 80 ball), istisno: Musiqa madaniyati va Jismoniy tarbiya = 1 ball (maksimal 40 ball).
-     * - Mutaxassislik fanini bilish darajasi, Pedagogik mahorat, Kasbiy bilim va kompetensiyalar, Psixologik tayyorgarlik (1- va 2-bosqich).
-     */
     function createTeacherAttestationQuestion(subject, qIdx) {
       const pts = getTeacherPointsPerQuestion(subject);
       const isSecondStageTheme = qIdx >= 26 || qIdx % 4 === 3;
@@ -1599,14 +1908,25 @@
               "Psixologik holatni inobatga olmay faqat nazariy ta'rif yodlatish"
             ],
             exp: "Psixologik tayyorgarlik va kasbiy kompetensiya o'quvchining ichki motivatsiyasini qo'llab-quvvatlashga qaratiladi."
+          },
+          {
+            code: "PED-REF-03",
+            prompt: `${subject} bo'yicha o'tkazilgan formativ nazoratda o'quvchilarning bir qismi bir xil tipdagi xatoga yo'l qo'ydi. O'qituvchining refleksiv tahlilidagi eng maqbul qadam qaysi?`,
+            right: "Xato sababini tushuncha bo'shlig'i bilan bog'lash, hamkorlikda muhokama qilish va mustahkamlovchi mashq berish",
+            wrong: [
+              "Xatolarni tahlil qilmasdan faqat ball qo'yib jurnalga yozish",
+              "Faqat bitta to'g'ri javobni aytib, muqobil yechimlarni ko'rib chiqmaslik",
+              "Keyingi darsda mavzuni butunlay boshqa yo'nalishga burib yuborish"
+            ],
+            exp: "Finlyandiya va zamonaviy pedagogikada xato — o'rganish nuqtasi; uni tahlil qilish o'quvchining tushunchasini chuqurlashtiradi."
           }
         ];
-        const sc = pedCases[qIdx % pedCases.length];
+        const sc = pedCases[(qIdx + randInt(0, pedCases.length - 1)) % pedCases.length];
         const { options, correctIndex } = makeFourUniqueOptions(sc.right, sc.wrong);
         return {
           number: qIdx + 1,
-          templateId: `tch_s2_${qIdx % 6}`,
-          signature: `tch_s2_${subject}_${qIdx}_${sc.code}`,
+          templateId: `tch_s2_${sc.code}_${qIdx}`,
+          signature: `tch_s2_${subject}_${qIdx}_${sc.code}_${randInt(100, 999)}`,
           subject,
           grade: state.category,
           difficulty: diffLabel,
@@ -1621,29 +1941,26 @@
         };
       }
 
-      const k = randInt(4, 9);
-      const n = randInt(3, 6);
-      const total = k * n + randInt(5, 19);
-      const { options, correctIndex } = makeFourUniqueOptions(
-        `${total}`,
-        [`${k * n}`, `${total - n}`, `${total + 11}`]
-      );
+      const pool = SUBJECT_SHABLONLAR[subject] || SUBJECT_SHABLONLAR["Matematika"];
+      const builder = pool[(qIdx + randInt(0, pool.length - 1)) % pool.length];
+      const built = builder();
+      const { options, correctIndex } = makeFourUniqueOptions(built.ans, built.wrong);
 
       return {
         number: qIdx + 1,
-        templateId: `tch_s1_${qIdx % 9}`,
-        signature: `tch_s1_${subject}_${qIdx}_${k}_${n}_${total}`,
+        templateId: `tch_s1_${subject}_${built.topic}_${qIdx}`,
+        signature: `tch_s1_${subject}_${qIdx}_${built.ans}_${randInt(100, 999)}`,
         subject,
         grade: state.category,
         difficulty: diffLabel,
         points: pts,
         stage: stageBlock,
-        tag: `[2026 Attestatsiya · ${stageBlock} · ${subject} · Mutaxassislik & Kasbiy kompetensiyalar]`,
-        text: `Mutaxassislik fanini bilish darajasi va kasbiy bilim hamda kompetensiyalar bo'yicha ${subject} yo'nalishida ${n} ta metodik-tahliliy blokning har birida ${k} tadan mezon va qo'shimcha ${total - k * n} ta kasbiy ko'rsatkich belgilangan. Umumiy miqdorni aniqlang.`,
+        tag: `[2026 Attestatsiya · ${stageBlock} · ${subject} · ${built.topic}]`,
+        text: `${built.text} (${state.category} mezoniga ko'ra tahlil qiling.)`,
         svg: null,
         options,
         correctIndex,
-        explanation: `Hisoblash: ${n} · ${k} + ${total - k * n} = ${total} (${pts} ballik mezon).`
+        explanation: `${built.exp} (${pts} ballik mezon)`
       };
     }
 
@@ -1657,7 +1974,6 @@
         ...Array(10).fill("Murakkab")
       ];
       const visualIndices = new Set([3, 14, 24]);
-      const usedTemplates = new Set();
       const list = [];
 
       for (let i = 0; i < totalCount; i++) {
@@ -1684,8 +2000,7 @@
             qObj.number = i + 1;
             qObj.points = qPts;
             attempts++;
-          } while ((seen.has(qObj.signature) || usedTemplates.has(qObj.templateId)) && attempts < 10);
-          usedTemplates.add(qObj.templateId);
+          } while (seen.has(qObj.signature) && attempts < 10);
         }
 
         list.push(qObj);
@@ -1703,7 +2018,6 @@
     function triggerSectionEffect(el, fxClass) {
       if (!el) return;
       el.classList.remove(...ALL_MODULE_FX_CLASSES);
-      // Reflow majburiy qayta hisoblash orqali bo'lim har safar ochilganda effekt va animatsiyani qayta ishga tushiradi
       void el.offsetWidth;
       el.classList.add(fxClass);
     }
@@ -1925,23 +2239,24 @@
           ? "px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"
           : "px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200";
       syncRoleSelection(false);
-    }function onWfSubjectChange() {
-  const subjEl = document.getElementById("wfSubjectSelect");
-  if (!subjEl) return;
+    }
 
-  const selected = subjEl.value;
-  if (!selected) return;
+    function onWfSubjectChange() {
+      const subjEl = document.getElementById("wfSubjectSelect");
+      if (!subjEl) return;
 
-  state.subject = selected;
-  subjEl.value = selected;
+      const selected = subjEl.value;
+      if (!selected) return;
 
-  if (typeof syncRoleSelection === "function") {
-    syncRoleSelection(false);
-  } else if (typeof savePlatformState === "function") {
-    savePlatformState();
-  }
-}
+      state.subject = selected;
+      subjEl.value = selected;
 
+      if (typeof syncRoleSelection === "function") {
+        syncRoleSelection(false);
+      } else if (typeof savePlatformState === "function") {
+        savePlatformState();
+      }
+    }
 
     function syncRoleSelection(reloadScope = true) {
       state.role = document.getElementById("wfRoleSelect").value;
@@ -2661,9 +2976,7 @@
         const list = getStoredResults();
         list.unshift(record);
         localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(list.slice(0, 600)));
-      } catch (err) {
-        // Storage xatosini o'tkazib yuborish
-      }
+      } catch (err) {}
     }
 
     function openAdminModal() {

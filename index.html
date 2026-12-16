@@ -124,13 +124,13 @@
         class="group text-left bg-gradient-to-br from-blue-50 via-white to-sky-50 hover:from-blue-100/70 hover:to-sky-100/70 border-2 border-blue-300 hover:border-blue-600 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 cursor-pointer">
         <div class="space-y-2">
           <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-xs">
-            KO'K · 100.0 BALL · YASHIL / SARIQ / QIZIL
+            KO'K · 100.0 BALL · VILOYAT & MAKTAB
           </span>
           <h2 class="text-base sm:text-lg font-black text-blue-950 group-hover:text-blue-800">
             Maktablar reytingi va statistika
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            26 ta yangi baholash maktabining 1-chorak CHSB va fanlar kesimidagi reytingi, Yashil (≥80%), Sariq (70–79.9%) va Qizil (&lt;70%) tasnifi.
+            26 ta yangi baholash maktabining 1-chorak CHSB, fanlar kesimidagi reytingi, Yashil/Sariq/Qizil tasnifi va Navoiy viloyati solishtirma jadvali.
           </p>
         </div>
         <span class="text-xs font-extrabold text-blue-700 group-hover:translate-x-0.5 transition">Reytingni ochish →</span>
@@ -196,13 +196,13 @@
       <div id="stepPanel-1" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md space-y-6">
         <div class="space-y-2">
           <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-800 border border-blue-200">
-            Karmana tumani · 33 ta umumta'lim maktabi · 100.0 ballik reyting · 1-chorak CHSB (Tuman: 76,1%)
+            Karmana tumani · 33 ta umumta'lim maktabi · Viloyat reytingida 7-o'rin (76,1%) · 26 yangi baholash maktabi
           </span>
           <h2 class="text-xl sm:text-3xl font-black text-slate-900 leading-tight">
             Ta'lim sifatini baholash va metodik qo'llab-quvvatlash platformasi
           </h2>
           <p class="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-            26 ta yangi baholashga o‘tgan maktabning 1-chorak markazlashgan CHSB va fanlar kesimidagi natijalari asosida maktablar <strong>Yashil (≥80.0%)</strong>, <strong>Sariq (70.0–79.9%)</strong> va <strong>Qizil (&lt;70.0%)</strong> toifalarga ajratilgan.
+            26 ta yangi baholashga o‘tgan maktabning 1-chorak markazlashgan CHSB va fanlar kesimidagi natijalari asosida maktablar <strong>Yashil (≥80.0%)</strong>, <strong>Sariq (70.0–79.9%)</strong> va <strong>Qizil (&lt;70.0%)</strong> toifalarga ajratilgan hamda Navoiy viloyati kesimida solishtirilgan.
           </p>
         </div>
 
@@ -359,7 +359,7 @@
       </div>
     </section>
 
-    <!-- MODUL 2: 33 MAKTAB REYTINGI, YASHIL/SARIQ/QIZIL TASNIF VA FANLAR REYTINGI -->
+    <!-- MODUL 2: 33 MAKTAB REYTINGI, YASHIL/SARIQ/QIZIL TASNIF, FANLAR REYTINGI VA VILOYAT SOLISHTIRMA JADVALI -->
     <section id="module-ranking" class="hidden space-y-5">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-blue-300 shadow-md space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -372,14 +372,14 @@
                 ← Asosiy bo'limga qaytish
               </button>
               <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-blue-600 text-white">
-                1-CHORAK CHSB · 26 YANGI BAHOLASH MAKTABI · YASHIL / SARIQ / QIZIL
+                1-CHORAK CHSB · 26 YANGI BAHOLASH MAKTABI · VILOYATDA 7-O'RIN (76,1%)
               </span>
             </div>
             <h2 class="text-xl sm:text-2xl font-black text-blue-950">
               Karmana Tumani Maktablari Reytingi (1-chorak natijalari · 100.0 ballik)
             </h2>
             <p class="text-xs sm:text-sm text-slate-600">
-              Mezon: <strong>Yashil (≥ 80.0%)</strong> · <strong>Sariq (70.0% – 79.9%)</strong> · <strong>Qizil (&lt; 70.0%)</strong> · Tuman o‘rtachasi: <strong>76,1%</strong>.
+              Mezon: <strong>Yashil (≥ 80.0%)</strong> · <strong>Sariq (70.0% – 79.9%)</strong> · <strong>Qizil (&lt; 70.0%)</strong> · Tuman o‘rtachasi: <strong>76,1%</strong> (Viloyatda 7-o‘rin).
             </p>
           </div>
 
@@ -483,6 +483,85 @@
               </tr>
             </thead>
             <tbody id="schoolsRankingBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NAVOIY VILOYATI SOLISHTIRMA JADVALI (1-CHORAK YAKUNI · TUMAN/SHAHARLAR KESIMIDA) -->
+      <div id="regionalComparisonSection" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-indigo-300 shadow-md space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-indigo-600 text-white">
+              NAVOIY VILOYATI · TUMAN / SHAHARLAR KESIMIDA NATIJALAR (1-CHORAK)
+            </span>
+            <h3 class="text-lg sm:text-2xl font-black text-indigo-950">
+              Yangi Baholashga O'tgan Maktablar — Viloyat Solishtirma Jadvali
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              <strong>Karmana tumani</strong> (26 maktab) <strong>76.1%</strong> umumiy natija bilan viloyatda <strong>7-o'rin</strong>da qayd etilgan. Ustun bo'yicha tartiblash uchun quyidagi tugmalardan foydalaning.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-xs space-y-1 shrink-0">
+            <div class="font-black text-indigo-950">Karmana vs Viloyat (1-chorak)</div>
+            <div class="text-slate-700">O‘rni: <strong>7 / 10</strong> · Umumiy: <strong>76.1%</strong></div>
+            <div id="karmanaRegionalDeltaSummary" class="font-bold text-indigo-800">Chet tili: 85.7% · Biol: 80.7% · Kim: 80.1%</div>
+          </div>
+        </div>
+
+        <!-- TARTIBLASH TUGMALARI VA QIDIRUV -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5 sm:gap-2">
+            <button type="button" id="regSort-overall" onclick="setRegionalSortKey('overall')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-indigo-700 text-white cursor-pointer">
+              Umumiy (%)
+            </button>
+            <button type="button" id="regSort-ona" onclick="setRegionalSortKey('ona')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              Ona tili
+            </button>
+            <button type="button" id="regSort-mater" onclick="setRegionalSortKey('mater')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              Matematika
+            </button>
+            <button type="button" id="regSort-che" onclick="setRegionalSortKey('che')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              Chet tili
+            </button>
+            <button type="button" id="regSort-fiz" onclick="setRegionalSortKey('fiz')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              Fizika
+            </button>
+            <button type="button" id="regSort-biol" onclick="setRegionalSortKey('biol')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              Biologiya
+            </button>
+            <button type="button" id="regSort-kim" onclick="setRegionalSortKey('kim')" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              Kimyo
+            </button>
+          </div>
+
+          <input
+            id="regionalSearchInput"
+            type="text"
+            oninput="renderRegionalComparisonTable()"
+            placeholder="Tuman yoki shaharni qidiring..."
+            class="w-full lg:w-60 p-2.5 rounded-2xl border border-indigo-300 bg-white text-xs sm:text-sm font-semibold"
+          />
+        </div>
+
+        <!-- VILOYAT SOLISHTIRMA JADVALI -->
+        <div class="overflow-x-auto rounded-2xl border border-indigo-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-indigo-100/80 text-indigo-950 font-extrabold">
+              <tr>
+                <th class="py-3 px-3">Vil. o'rni</th>
+                <th class="py-3 px-3">Tuman / shahar</th>
+                <th class="py-3 px-3 text-center">Maktab</th>
+                <th class="py-3 px-3 text-right">Umumiy natija</th>
+                <th class="py-3 px-3 text-right">Ona tili</th>
+                <th class="py-3 px-3 text-right">Matematika</th>
+                <th class="py-3 px-3 text-right">Chet tili</th>
+                <th class="py-3 px-3 text-right">Fizika</th>
+                <th class="py-3 px-3 text-right">Biologiya</th>
+                <th class="py-3 px-3 text-right">Kimyo</th>
+              </tr>
+            </thead>
+            <tbody id="regionalComparisonBody" class="divide-y divide-slate-100 bg-white"></tbody>
           </table>
         </div>
       </div>
@@ -873,6 +952,20 @@
       }
     };
 
+    // Navoiy viloyati: Tuman/shaharlar kesimida 1-chorak natijalari (yangi baholash maktablari)
+    const REGIONAL_DISTRICTS_Q1 = [
+      { rank: 1, name: "Zarafshon shahri", schoolsCount: 7, overall: 82.7, ona: 83.5, mater: 81.2, che: 90.4, fiz: 80.3, biol: 86.5, kim: 84.5 },
+      { rank: 2, name: "Nurota tumani", schoolsCount: 25, overall: 82.5, ona: 81.8, mater: 81.4, che: 89.2, fiz: 80.0, biol: 87.1, kim: 86.7 },
+      { rank: 3, name: "Navoiy shahri", schoolsCount: 23, overall: 80.2, ona: 79.5, mater: 78.7, che: 90.3, fiz: 78.9, biol: 86.2, kim: 80.0 },
+      { rank: 4, name: "Uchquduq tumani", schoolsCount: 8, overall: 79.9, ona: 80.1, mater: 77.8, che: 91.3, fiz: 79.0, biol: 84.9, kim: 83.9 },
+      { rank: 5, name: "Navbahor tumani", schoolsCount: 25, overall: 78.4, ona: 78.1, mater: 77.2, che: 86.9, fiz: 76.8, biol: 82.6, kim: 80.5 },
+      { rank: 6, name: "Qiziltepa tumani", schoolsCount: 32, overall: 76.9, ona: 77.9, mater: 75.2, che: 85.9, fiz: 73.9, biol: 80.4, kim: 80.2 },
+      { rank: 7, name: "Karmana tumani", schoolsCount: 26, overall: 76.1, ona: 76.0, mater: 74.4, che: 85.7, fiz: 73.6, biol: 80.7, kim: 80.1 },
+      { rank: 8, name: "Konimex tumani", schoolsCount: 8, overall: 74.8, ona: 72.8, mater: 73.6, che: 89.5, fiz: 73.2, biol: 84.3, kim: 78.5 },
+      { rank: 9, name: "Xatirchi tumani", schoolsCount: 43, overall: 74.6, ona: 74.6, mater: 72.7, che: 85.1, fiz: 72.1, biol: 80.1, kim: 78.7 },
+      { rank: 10, name: "G'ozg'on shahri", schoolsCount: 4, overall: 74.2, ona: 74.9, mater: 71.4, che: 83.4, fiz: 74.5, biol: 83.3, kim: 74.6 }
+    ];
+
     function classifySchoolZone(score100) {
       const val = Number(score100);
       if (val >= 80.0) {
@@ -934,11 +1027,9 @@
       "Jismoniy tarbiya"
     ];
 
-    const ELEVEN_MAIN_SUBJECTS = SUBJECTS_LIST.slice(0, 11);
-
     const FINNISH_MENTOR_TIPS = [
       "Finlyandiya tajribasida baholash jazolash emas, balki o'quvchi tafakkurini rivojlantirish vositasidir. Har bir diagramma savol shartidagi sonlar asosida chiziladi.",
-      "1-chorak natijalariga ko‘ra 26 ta yangi baholash maktabidan 10 tasi Yashil (≥80%), 10 tasi Sariq (70–79.9%) va 6 tasi Qizil (<70%) toifaga kirdi.",
+      "Navoiy viloyati reytingida Karmana tumani (26 maktab) 76.1% umumiy ko‘rsatkich bilan 7-o‘rinni egallagan.",
       "Fanlar kesimida eng yuqori o‘rtacha ko‘rsatkich Chet tili (85.4%), Kimyo (81.0%) va Biologiya (80.6%) fanlarida qayd etildi.",
       "O'qituvchilar va maktab rahbarlari testlarida 40 ta test savoli beriladi: har bir to'g'ri javobga 2 ball (maksimal 80 ball), Musiqa madaniyati va Jismoniy tarbiyada esa 1 ball (maksimal 40 ball)."
     ];
@@ -985,6 +1076,7 @@
       contestAnswers: {},
       contestSubmitted: false,
       rankingFilter: "all",
+      regionalSortKey: "overall",
       selectedSubjectForRanking: "Chet tili",
       labTab: "vocab"
     };
@@ -1041,6 +1133,7 @@
           userName: state.userName,
           tipIndex: state.tipIndex,
           rankingFilter: state.rankingFilter,
+          regionalSortKey: state.regionalSortKey,
           selectedSubjectForRanking: state.selectedSubjectForRanking,
           labTab: state.labTab
         };
@@ -1070,6 +1163,7 @@
         if (store.lastActive) {
           if (typeof store.lastActive.tipIndex === "number") state.tipIndex = store.lastActive.tipIndex;
           if (store.lastActive.rankingFilter) state.rankingFilter = store.lastActive.rankingFilter;
+          if (store.lastActive.regionalSortKey) state.regionalSortKey = store.lastActive.regionalSortKey;
           if (store.lastActive.selectedSubjectForRanking) state.selectedSubjectForRanking = store.lastActive.selectedSubjectForRanking;
           if (store.lastActive.labTab) state.labTab = store.lastActive.labTab;
         }
@@ -1955,7 +2049,7 @@
       const locEl = document.getElementById("bottomNavLocationLabel");
       if (!locEl) return;
       if (state.activeModule === "ranking") {
-        locEl.textContent = "33 Maktab Reytingi · Yashil/Sariq/Qizil (Ko'k)";
+        locEl.textContent = "33 Maktab & Viloyat Reytingi (Ko'k)";
       } else if (state.activeModule === "abituriyent") {
         locEl.textContent = "Abituriyent Kartasi · 189.0 ball (Sariq)";
       } else if (state.activeModule === "xorijiy") {
@@ -2007,7 +2101,10 @@
 
       syncMainCardsVisibility();
       updateBottomNavIndicator();
-      if (modName === "ranking") renderSchoolsRanking();
+      if (modName === "ranking") {
+        renderSchoolsRanking();
+        renderRegionalComparisonTable();
+      }
     }
 
     function openAnimatedModule(modName, cardEl) {
@@ -2518,7 +2615,7 @@
       showToast(`Test yakunlandi: ${score} / ${maxScore} ball`);
     }
 
-    // 100.0 BALLIK MAKTABLAR REYTINGI, YASHIL/SARIQ/QIZIL TASNIF VA FANLAR TAHLILI
+    // 100.0 BALLIK MAKTABLAR REYTINGI, YASHIL/SARIQ/QIZIL TASNIF, FANLAR TAHLILI VA VILOYAT SOLISHTIRMA JADVALI
     function build33SchoolsList() {
       const records = getStoredResults();
       const list = [];
@@ -2595,6 +2692,89 @@
           </p>
         </button>
       `;
+    }
+
+    function setRegionalSortKey(key) {
+      state.regionalSortKey = key;
+      const keys = ["overall", "ona", "mater", "che", "fiz", "biol", "kim"];
+      keys.forEach(k => {
+        const btn = document.getElementById(`regSort-${k}`);
+        if (!btn) return;
+        btn.className =
+          k === key
+            ? "px-3 py-2 rounded-xl text-xs font-extrabold bg-indigo-700 text-white cursor-pointer"
+            : "px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-950 border border-indigo-200 hover:bg-indigo-100 cursor-pointer";
+      });
+      savePlatformState();
+      renderRegionalComparisonTable();
+    }
+
+    function renderRegionalComparisonTable() {
+      const tbody = document.getElementById("regionalComparisonBody");
+      if (!tbody) return;
+
+      const q = (document.getElementById("regionalSearchInput")?.value || "").trim().toLowerCase();
+      const sortKey = state.regionalSortKey || "overall";
+
+      let rows = REGIONAL_DISTRICTS_Q1.slice();
+      if (q) {
+        rows = rows.filter(r => r.name.toLowerCase().includes(q));
+      }
+
+      if (sortKey === "overall") {
+        rows.sort((a, b) => a.rank - b.rank);
+      } else {
+        rows.sort((a, b) => Number(b[sortKey]) - Number(a[sortKey]));
+      }
+
+      const karmanaRow = REGIONAL_DISTRICTS_Q1.find(r => r.name.toLowerCase().includes("karmana"));
+      const regAvgOverall = (
+        REGIONAL_DISTRICTS_Q1.reduce((acc, r) => acc + r.overall, 0) / REGIONAL_DISTRICTS_Q1.length
+      ).toFixed(1);
+
+      const deltaSummaryEl = document.getElementById("karmanaRegionalDeltaSummary");
+      if (deltaSummaryEl && karmanaRow) {
+        const diff = (karmanaRow.overall - Number(regAvgOverall)).toFixed(1);
+        const sign = Number(diff) >= 0 ? `+${diff}` : diff;
+        deltaSummaryEl.textContent = `Viloyat o‘rtachasi: ${regAvgOverall}% (${sign}% farq) · Chet tili: ${karmanaRow.che}%`;
+      }
+
+      tbody.innerHTML = rows
+        .map((r, idx) => {
+          const isKarmana = r.name.toLowerCase().includes("karmana");
+          const displayOrder = sortKey === "overall" ? r.rank : idx + 1;
+          const rowCls = isKarmana
+            ? "bg-amber-50/90 hover:bg-amber-100/70 font-bold"
+            : "hover:bg-indigo-50/40";
+
+          const fmtCell = (val, field) => {
+            const activeCls = sortKey === field ? "underline decoration-indigo-600 decoration-2 font-black" : "font-bold";
+            return `<td class="py-3 px-3 text-right ${activeCls} text-slate-800">${Number(val).toFixed(1)}%</td>`;
+          };
+
+          return `
+            <tr class="${rowCls}">
+              <td class="py-3 px-3 font-extrabold text-indigo-950">#${displayOrder} <span class="text-[10px] text-slate-400">(Vil: ${r.rank})</span></td>
+              <td class="py-3 px-3 font-extrabold text-slate-900">
+                ${r.name}
+                ${
+                  isKarmana
+                    ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950">BIZNING TUMAN</span>`
+                    : ""
+                }
+              </td>
+              <td class="py-3 px-3 text-center font-bold text-slate-700">${r.schoolsCount} ta</td>
+              <td class="py-3 px-3 text-right font-black ${isKarmana ? "text-indigo-900" : "text-blue-900"}">${r.overall.toFixed(1)}%</td>
+              ${fmtCell(r.ona, "ona")}
+              ${fmtCell(r.mater, "mater")}
+              ${fmtCell(r.che, "che")}
+              ${fmtCell(r.fiz, "fiz")}
+              ${fmtCell(r.biol, "biol")}
+              ${fmtCell(r.kim, "kim")}
+            </tr>
+          `;
+        })
+        .join("");
     }
 
     function renderSelectedSubjectSchoolsBreakdown(subjName) {
@@ -3607,6 +3787,7 @@
       syncRoleSelection(false);
       updateZuhraHeader();
       renderSchoolsRanking();
+      renderRegionalComparisonTable();
       renderContestTeams();
       renderLanguageLabContent();
       syncMainCardsVisibility();
